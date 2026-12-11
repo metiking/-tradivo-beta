@@ -276,47 +276,6 @@ function loadTradivoChart(symbol){
  });
  if(window.ResizeObserver){chartResizeObserver=new ResizeObserver(()=>{if(tradivoChart&&token===chartLoadToken)tradivoChart.applyOptions({width:Math.max(300,target.clientWidth),height:Math.max(300,target.clientHeight)});});chartResizeObserver.observe(target);}
 }
-let chartSocket=null, chartLoadToken=0;
-function loadTradivoChart(symbol){
- const token=++chartLoadToken, target=document.getElementById('tradivo_chart');
- if(!target)return;
- if(chartSocket){chartSocket.close();chartSocket=null;}
- if(!window.LightweightCharts){target.innerHTML='<div style="padding:24px;color:#91a0ba">Chart engine is loading…</div>';return;}
- if(tradivoChart){tradivoChart.remove();tradivoChart=null;}
- target.innerHTML='';
- tradivoChart=LightweightCharts.createChart(target,{width:target.clientWidth,height:target.clientHeight,layout:{background:{color:'#0b1220'},textColor:'#91a0ba'},grid:{vertLines:{color:'rgba(145,160,186,.08)'},horzLines:{color:'rgba(145,160,186,.08)'}},rightPriceScale:{borderColor:'#22304a'},timeScale:{borderColor:'#22304a',timeVisible:true},crosshair:{mode:0}});
- candleSeries=tradivoChart.addCandlestickSeries({upColor:'#32d49a',downColor:'#ff6b7a',borderUpColor:'#32d49a',borderDownColor:'#ff6b7a',wickUpColor:'#32d49a',wickDownColor:'#ff6b7a'});
- const interval=document.getElementById('chartInterval')?.value||'15m';
- const match=symbol.match(/^BINANCE:(BTCUSDT|ETHUSDT|LINKUSDT|SOLUSDT)$/);
- if(!match){document.getElementById('chartStatus').textContent='Live feed required · no sample prices';target.innerHTML='<div class="chart-empty"><strong>Live market feed not connected</strong><span>This instrument is in Explore. Connect a market-data provider to load real candles and quotes.</span></div>';return;}
- const pair=match[1].toLowerCase();
- document.getElementById('chartStatus').textContent='Loading Binance perpetual data…';
- fetch('https://fapi.binance.com/fapi/v1/klines?symbol='+pair.toUpperCase()+'&interval='+interval+'&limit=300')
-  .then(res=>{if(!res.ok)throw new Error('Historical candle request failed');return res.json();})
-  .then(rows=>{
-   if(token!==chartLoadToken)return;
-   candleSeries.setData(rows.map(r=>({time:Math.floor(r[0]/1000),open:+r[1],high:+r[2],low:+r[3],close:+r[4]})));
-   tradivoChart.timeScale().fitContent();
-   document.getElementById('chartStatus').textContent='Live · Binance USDⓈ-M Perpetual';
-   chartSocket=new WebSocket('wss://fstream.binance.com/market/stream?streams='+pair+'@kline_'+interval);
-   chartSocket.onmessage=event=>{if(token!==chartLoadToken)return;try{const packet=JSON.parse(event.data),k=packet.data?.k;if(k)candleSeries.update({time:Math.floor(k.t/1000),open:+k.o,high:+k.h,low:+k.l,close:+k.c});}catch(e){}};
-   chartSocket.onerror=()=>{if(token===chartLoadToken)document.getElementById('chartStatus').textContent='Historical loaded · live stream disconnected';};
-   chartSocket.onclose=()=>{if(token===chartLoadToken)document.getElementById('chartStatus').textContent='Reconnecting required';};
-  })
-  .catch(error=>{if(token!==chartLoadToken)return;document.getElementById('chartStatus').textContent='Binance feed unavailable';target.innerHTML='<div class="chart-empty"><strong>Could not load live Binance candles</strong><span>Check your connection and try again.</span></div>';});
- if(window.ResizeObserver){new ResizeObserver(()=>{if(tradivoChart&&token===chartLoadToken)tradivoChart.applyOptions({width:target.clientWidth,height:target.clientHeight});}).observe(target);}
-}
-const lcScript=document.createElement('script');lcScript.src='https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js';lcScript.async=true;lcScript.onload=()=>loadTradivoChart(document.getElementById('chartSymbol').value);lcScript.onerror=()=>{document.getElementById('tradivo_chart').innerHTML='<div style="padding:24px;color:#ff9aa5">Could not load chart engine. Check your internet connection.</div>';};document.head.appendChild(lcScript);
-document.getElementById('chartSymbol').addEventListener('change',e=>loadTradivoChart(e.target.value));
-document.getElementById('chartInterval').addEventListener('change',()=>loadTradivoChart(document.getElementById('chartSymbol').value));
-
-document.getElementById('toggleVolume').addEventListener('click',e=>{e.currentTarget.classList.toggle('active');if(volumeSeries)volumeSeries.applyOptions({visible:e.currentTarget.classList.contains('active')});});
-document.getElementById('toggleSma20').addEventListener('click',e=>{e.currentTarget.classList.toggle('active');if(sma20Series)sma20Series.applyOptions({visible:e.currentTarget.classList.contains('active')});});
-document.getElementById('toggleSma50').addEventListener('click',e=>{e.currentTarget.classList.toggle('active');if(sma50Series)sma50Series.applyOptions({visible:e.currentTarget.classList.contains('active')});});
-document.getElementById('fitChart').addEventListener('click',()=>tradivoChart?.timeScale().fitContent());
-
-
-
 const marketSocketUrl='wss://fstream.binance.com/stream?streams=btcusdt@ticker/ethusdt@ticker/linkusdt@ticker/solusdt@ticker';
 let marketSocket=null,marketRetry=0,liveSymbols=new Set(),lastBinanceQuoteAt={};
 function fmtMarketPrice(value){const n=Number(value);return n>=1000?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):n>=1?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4}):n.toLocaleString('en-US',{minimumFractionDigits:4,maximumFractionDigits:6});}
