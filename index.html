@@ -172,6 +172,16 @@ footer{font-family:'Vazirmatn',sans-serif;font-size:12px}
 .watch-item.active,.watch-item:hover{background:#172743;border-radius:7px}
 .watch-item span{display:grid;gap:4px}.watch-item b{font-size:12px}.watch-item small{font-size:10px;color:#91a0ba}.watch-item>strong{font-size:10px;color:#9eb4e8}
 .watchlist-note{font:10px/1.7 Inter,Arial,sans-serif;color:#8292ad;padding:12px 4px}
+.symbol-search-label{display:block;color:#9eacc4;font:11px Inter,Arial,sans-serif;margin:12px 2px 6px}
+.symbol-search-input{box-sizing:border-box;width:100%;background:#101d31;color:#eef3ff;border:1px solid #304463;border-radius:8px;padding:10px 11px;font:12px Inter,Arial,sans-serif;outline:none}
+.symbol-search-input:focus{border-color:#7da5ff;box-shadow:0 0 0 2px rgba(125,165,255,.13)}
+.symbol-results{display:grid;gap:3px;max-height:min(48vh,460px);overflow:auto;margin-top:8px}
+.symbol-result{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;background:transparent;color:#eaf0ff;border:0;border-bottom:1px solid rgba(38,57,86,.55);padding:10px 7px;border-radius:6px;cursor:pointer;font:12px Inter,Arial,sans-serif}
+.symbol-result:hover,.symbol-result.active{background:#172743}
+.symbol-result span{display:grid;gap:4px}.symbol-result small{color:#91a0ba;font-size:10px}.symbol-result strong{font-size:11px;color:#a8bee9}
+.symbol-no-results{padding:16px 8px;color:#91a0ba;font-size:11px;text-align:center}
+@media(max-width:760px){.chart-workspace{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.chart-watchlist{max-height:210px}.symbol-results{display:flex;flex-wrap:nowrap;overflow-x:auto;max-height:none}.symbol-result{min-width:145px}.chart-watchlist{padding:8px}}
+
 #page-chart .chartlegend{display:flex;justify-content:space-between;gap:10px}
 #page-chart .chartcontrols select,#page-chart .drawing-toolbar select,#page-chart .drawing-toolbar button{cursor:pointer}
 #page-chart .chartwrap{min-height:360px}
@@ -333,12 +343,11 @@ body{background:radial-gradient(ellipse at 50% -25%,rgba(27,91,145,.24),transpar
   <button type="button" class="watch-panel-tab" data-panel="alerts">Price alerts</button>
  </div>
  <div class="watch-panel-content" id="watchPanel">
-  <div class="watch-panel-label"><span>FAVORITES</span><span>4 symbols</span></div>
-  <button type="button" class="watch-item active" data-chart-symbol="BINANCE:BTCUSDT"><span><b>BTCUSDT</b><small>Bitcoin · Perpetual</small></span><strong>BTC</strong></button>
-  <button type="button" class="watch-item" data-chart-symbol="BINANCE:ETHUSDT"><span><b>ETHUSDT</b><small>Ethereum · Perpetual</small></span><strong>ETH</strong></button>
-  <button type="button" class="watch-item" data-chart-symbol="BINANCE:LINKUSDT"><span><b>LINKUSDT</b><small>Chainlink · Perpetual</small></span><strong>LINK</strong></button>
-  <button type="button" class="watch-item" data-chart-symbol="BINANCE:SOLUSDT"><span><b>SOLUSDT</b><small>Solana · Perpetual</small></span><strong>SOL</strong></button>
-  <div class="watchlist-note">Choose a market to load its chart. Live data is currently available for these four crypto markets.</div>
+  <label class="symbol-search-label" for="chartSymbolSearch">جست‌وجوی نماد</label>
+  <input id="chartSymbolSearch" class="symbol-search-input" type="search" placeholder="نام بازار یا نماد؛ مثل BTC, Gold, EURUSD" autocomplete="off">
+  <div class="watch-panel-label"><span id="symbolResultHeading">MARKETS</span><span id="symbolResultCount">11 symbols</span></div>
+  <div id="chartSymbolResults" class="symbol-results" role="listbox" aria-label="Market symbols"></div>
+  <div class="watchlist-note">برای تغییر نمودار، نماد دلخواه را جست‌وجو و انتخاب کن. دادهٔ زنده فقط برای بازارهایی نمایش داده می‌شود که منبع معتبرشان متصل است.</div>
  </div>
  <div class="watch-panel-content" id="alertsPanel" hidden>
   <div class="watch-panel-label"><span>CREATE ALERT</span><span>LOCAL</span></div>
@@ -756,6 +765,19 @@ document.querySelectorAll('.post[data-post-id]').forEach(post=>{
  restore();active();
 })();
 
+function renderChartSymbolResults(query=''){
+ const select=document.getElementById('chartSymbol'),list=document.getElementById('chartSymbolResults');
+ if(!select||!list)return;
+ const q=query.trim().toLowerCase(),items=[...select.options].map(o=>({value:o.value,label:o.textContent.trim()})).filter(o=>!q||(o.value+' '+o.label).toLowerCase().includes(q));
+ document.getElementById('symbolResultCount').textContent=items.length+' symbols';
+ list.innerHTML=items.length?items.map(o=>'<button type="button" role="option" aria-selected="'+(o.value===select.value)+'" class="symbol-result '+(o.value===select.value?'active':'')+'" data-symbol="'+o.value+'"><span><b>'+o.label+'</b><small>'+o.value+'</small></span><strong>'+o.value.split(':').pop()+'</strong></button>').join(''):'<div class="symbol-no-results">نمادی پیدا نشد</div>';
+ list.querySelectorAll('[data-symbol]').forEach(button=>button.addEventListener('click',()=>{
+  const symbol=button.dataset.symbol;select.value=symbol;select.dispatchEvent(new Event('change',{bubbles:true}));
+  document.getElementById('chartSymbolSearch').value='';renderChartSymbolResults('');
+ }));
+}
+document.getElementById('chartSymbolSearch')?.addEventListener('input',e=>renderChartSymbolResults(e.target.value));
+renderChartSymbolResults();
 document.getElementById('chartSymbol')?.addEventListener('change',e=>{document.querySelectorAll('.watch-item').forEach(b=>b.classList.toggle('active',b.dataset.chartSymbol===e.target.value));loadTradivoChart(e.target.value);});
 document.getElementById('chartInterval')?.addEventListener('change',()=>loadTradivoChart(document.getElementById('chartSymbol').value));
 document.querySelectorAll('.watch-item').forEach(button=>button.addEventListener('click',()=>{const symbol=button.dataset.chartSymbol;document.getElementById('chartSymbol').value=symbol;document.querySelectorAll('.watch-item').forEach(b=>b.classList.toggle('active',b===button));loadTradivoChart(symbol);}));
