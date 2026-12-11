@@ -28,37 +28,59 @@ footer{padding:24px 0 8px;text-align:center;color:#64738d;font-size:11px}
 .drawing-layer.active{pointer-events:auto;cursor:crosshair}
 .drawing-layer .drawing{vector-effect:non-scaling-stroke}
 @media(max-width:560px){.drawing-toolbar{gap:5px}.draw-hint{width:100%;margin-left:0}.drawing-toolbar select{max-width:48%}}
+
+/* Full-screen Tradivo app shell */
+body{background:#080e1a}
+.app{max-width:none;padding:0 0 74px}
+.top{height:56px;padding:0 18px;margin:0;border-bottom:1px solid var(--line);background:#0b1220}
+.brand{font-size:21px}.brand span{color:#8daaff}
+.layout.single-layout{display:block}
+.app-main{width:100%;min-width:0}
+.app-page{display:none;min-height:calc(100dvh - 130px);padding:14px 18px 22px}
+.app-page.active{display:block}
+#page-chart{padding:0;height:calc(100dvh - 116px);min-height:540px}
+#page-chart>section.card{height:100%;border:0;border-radius:0;padding:10px 12px 8px;display:flex;flex-direction:column;background:#0b1220}
+#page-chart .cardhead{margin-bottom:8px;flex-shrink:0}
+#page-chart .drawing-toolbar{flex-shrink:0;margin-bottom:8px}
+#page-chart .chartwrap{height:auto;flex:1;min-height:300px;border:1px solid #1c2a42;border-radius:8px}
+#page-chart .chartwrap #tradingview_chart{height:100%;width:100%}
+#page-chart .chartlegend{flex-shrink:0}
+.chartcontrols select{max-width:145px}
+.bottom-nav{position:fixed;z-index:30;bottom:0;left:0;right:0;height:64px;display:flex;justify-content:center;gap:0;background:rgba(9,15,28,.97);border-top:1px solid var(--line);backdrop-filter:blur(16px);padding-bottom:env(safe-area-inset-bottom)}
+.bottom-tab{width:min(25%,150px);border:0;background:transparent;color:#8796b0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bottom-tab span{font-size:21px;line-height:1.2}.bottom-tab small{font-size:10px}.bottom-tab.active{color:#fff}.bottom-tab.active span{color:#86a4ff}
+.community-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px auto 16px;max-width:1050px}
+.community-head h1{font-size:25px;margin:3px 0}.community-head .sub{margin:0}
+.stories{max-width:1050px;margin:0 auto 16px;padding:14px 16px}
+.stories-title{font-weight:700;margin-bottom:12px}
+.story-row{display:flex;gap:20px;overflow-x:auto}
+.story{border:0;background:none;color:var(--text);display:grid;justify-items:center;gap:5px;min-width:56px;padding:0}
+.story small{font-size:10px;color:var(--muted)}
+.story-ring{width:48px;height:48px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#7c5cff,#e76b9b,#e8bd67);display:grid;place-items:center}
+.story-ring b{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:#243657;border:2px solid #111a2e}
+.story-ring.add{background:#15233d;border:1px dashed #8298c2;color:#a9c0ff;font-size:23px}
+.story-ring.ring2{background:linear-gradient(135deg,#32d49a,#7297ff)}.story-ring.ring3{background:linear-gradient(135deg,#e8bd67,#ff6b7a)}.story-ring.ring4{background:linear-gradient(135deg,#7297ff,#32d49a)}
+.community-layout{max-width:1050px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:16px;align-items:start}
+.community-layout>.card:first-child{padding:16px}
+.community-side{padding:16px}.community-side h3{margin:0 0 12px;font-size:14px}
+.topic{display:block;width:100%;text-align:left;background:#0d1729;color:#b9c9e8;border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin:7px 0;font-size:12px}
+.explore-grid{max-width:1050px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.explore-grid>.card{padding:16px}.explore-grid h2{font-size:15px}
+#page-profile>.card{max-width:1050px;margin:0 auto}
+footer{padding:8px 0 4px}
+@media(max-width:700px){.top{height:50px;padding:0 13px}.app{padding-bottom:70px}#page-chart{height:calc(100dvh - 112px);min-height:500px}.app-page{padding:12px 10px 18px}.community-layout{grid-template-columns:1fr}.community-side{display:none}.community-head h1{font-size:22px}.explore-grid{grid-template-columns:1fr}#page-chart>section.card{padding:8px 7px}.chartcontrols select{max-width:118px}.drawing-toolbar select{max-width:42%}.draw-hint{width:100%}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top">
- <div class="brand"><div class="logo">T</div>tradivo<span>.</span></div>
- <div class="topright"><div class="pill">● Markets open</div><div class="pill">Demo workspace</div><div class="avatar">M</div></div>
+ <div class="brand">tradivo<span>.</span></div>
+ <div class="topright"><div class="pill">Demo workspace</div><div class="avatar">M</div></div>
 </header>
-<div class="layout">
-<aside class="side">
- <div class="navlabel">WORKSPACE</div>
- <div class="nav active"><span class="ico">▦</span> Overview</div>
- <div class="nav"><span class="ico">◷</span> Markets</div>
- <div class="nav"><span class="ico">☆</span> Watchlist</div>
- <div class="nav"><span class="ico">▤</span> Trading journal</div>
- <div class="nav"><span class="ico">⌁</span> Backtesting</div>
- <div class="navlabel">COMMUNITY</div>
- <div class="nav"><span class="ico">◎</span> Feed</div>
- <div class="nav"><span class="ico">♧</span> Traders</div>
- <div class="sidefoot">Tradivo Beta<br><span>Build your edge.</span></div>
-</aside>
-<main>
- <div class="heading"><div><div class="eyebrow">Monday · Market overview</div><h1>Good to see you, trader.</h1><div class="sub">Your markets, ideas and trading activity in one place.</div></div><div class="actions"><button class="btn" id="watchBtn">☆ Watchlist</button><button class="btn primary" id="noteBtn">＋ New journal note</button></div></div>
- <section class="stats">
-  <div class="card"><div class="statname">Watchlist markets</div><div class="statvalue">11</div><div class="tiny">Across 5 asset classes</div></div>
-  <div class="card"><div class="statname">Journal entries</div><div class="statvalue">08</div><div class="tiny">Keep tracking your process</div></div>
-  <div class="card"><div class="statname">Backtests completed</div><div class="statvalue">03</div><div class="tiny">Strategy research workspace</div></div>
-  <div class="card"><div class="statname">Community updates</div><div class="statvalue">12</div><div class="tiny positive">Your feed is ready</div></div>
- </section>
- <div class="mainrow">
-  <section class="card"><div class="cardhead"><h2>Live market chart</h2><div class="chartcontrols"><select id="chartSymbol" aria-label="Select market"><option value="NASDAQ:NDX">Nasdaq 100</option><option value="BINANCE:BTCUSDT">Bitcoin</option><option value="BINANCE:ETHUSDT">Ethereum</option><option value="BINANCE:LINKUSDT">Chainlink</option><option value="BINANCE:SOLUSDT">Solana</option><option value="OANDA:XAUUSD">Gold / USD</option><option value="OANDA:XAGUSD">Silver / USD</option><option value="FX:EURUSD">EUR / USD</option><option value="TVC:DJI">Dow Jones</option><option value="SP:SPX">S&amp;P 500</option><option value="NYMEX:CL1!">Crude Oil</option></select></div></div>
+<div class="layout single-layout">
+
+<main class="app-main">
+ <section class="app-page active" id="page-chart"><section class="card"><div class="cardhead"><h2>Chart</h2><div class="chartcontrols"><select id="chartInterval" aria-label="Timeframe"><option value="1m">1m</option><option value="5m">5m</option><option value="15m" selected>15m</option><option value="1h">1H</option></select><select id="chartSymbol" aria-label="Select market"><option value="NASDAQ:NDX">Nasdaq 100</option><option value="BINANCE:BTCUSDT">Bitcoin</option><option value="BINANCE:ETHUSDT">Ethereum</option><option value="BINANCE:LINKUSDT">Chainlink</option><option value="BINANCE:SOLUSDT">Solana</option><option value="OANDA:XAUUSD">Gold / USD</option><option value="OANDA:XAGUSD">Silver / USD</option><option value="FX:EURUSD">EUR / USD</option><option value="TVC:DJI">Dow Jones</option><option value="SP:SPX">S&amp;P 500</option><option value="NYMEX:CL1!">Crude Oil</option></select></div></div>
 <div class="drawing-toolbar" aria-label="Drawing tools">
  <select id="drawTool" aria-label="Drawing tool">
   <option value="cursor">↖ Cursor / Select</option>
@@ -75,42 +97,79 @@ footer{padding:24px 0 8px;text-align:center;color:#64738d;font-size:11px}
  <button type="button" id="drawUndo" title="Undo last drawing">↶ Undo</button>
  <button type="button" id="drawClear" title="Clear drawings">Clear all</button>
  <span class="draw-hint" id="drawHint">Choose a tool, then draw on the chart</span>
-</div><div class="chartwrap"><div id="tradingview_chart"></div><svg id="drawingLayer" class="drawing-layer" aria-label="Drawing layer"></svg></div><div class="chartlegend"><span>Powered by TradingView · Market data may be delayed</span><span>Interactive chart</span></div></section>
-  <section class="card"><div class="cardhead"><h2>Watchlist</h2><span class="tiny muted">11 instruments</span></div><div class="marketlist">
+</div><div class="chartwrap"><div id="tradingview_chart"></div><svg id="drawingLayer" class="drawing-layer" aria-label="Drawing layer"></svg></div><div class="chartlegend"><span>Tradivo chart · Demo candles (not live market data)</span><span id="chartStatus">Demo mode</span></div></section></section>
+ <section class="app-page" id="page-community">
+  <div class="community-head"><div><div class="eyebrow">TRADIVO SOCIAL</div><h1>Community</h1><p class="sub">Ideas, setups and conversations from traders.</p></div><button class="btn primary" id="newPostBtn">＋ Create post</button></div>
+  <div class="stories card"><div class="stories-title">Your circles</div><div class="story-row">
+   <button class="story"><span class="story-ring add">＋</span><small>Your story</small></button>
+   <button class="story"><span class="story-ring"><b>A</b></span><small>Alex</small></button>
+   <button class="story"><span class="story-ring ring2"><b>S</b></span><small>Sara</small></button>
+   <button class="story"><span class="story-ring ring3"><b>J</b></span><small>James</small></button>
+   <button class="story"><span class="story-ring ring4"><b>M</b></span><small>Market</small></button>
+  </div></div>
+  <div class="community-layout"><section class="card"><div class="cardhead"><h2>Community</h2><span class="tag">Preview</span></div>
+   <article class="post" data-post-id="alex-1"><div class="posttop"><div class="avatar">A</div><strong>Alex M.</strong><span>· 18 min ago</span></div><p>Waiting for confirmation before taking the setup. Patience is part of the strategy.</p><span class="tag">Trading mindset</span><div class="post-actions"><button class="reply-toggle" type="button" aria-expanded="false">↩ Reply <span class="reply-count">0</span></button></div><div class="reply-list" hidden></div><form class="reply-form" hidden><input maxlength="500" aria-label="Write a reply" placeholder="Write a reply…"><button type="submit">Reply</button></form></article>
+   <article class="post" data-post-id="sara-1"><div class="posttop"><div class="avatar">S</div><strong>Sara K.</strong><span>· 1 hr ago</span></div><p>Finished reviewing my weekly journal. Process first, results second.</p><span class="tag">Journal</span><div class="post-actions"><button class="reply-toggle" type="button" aria-expanded="false">↩ Reply <span class="reply-count">0</span></button></div><div class="reply-list" hidden></div><form class="reply-form" hidden><input maxlength="500" aria-label="Write a reply" placeholder="Write a reply…"><button type="submit">Reply</button></form></article>
+  </section><aside class="card community-side"><h3>Explore topics</h3><button class="topic"># ICT Concepts</button><button class="topic"># Trade setups</button><button class="topic"># Psychology</button><button class="topic"># Market analysis</button><button class="topic"># Journaling</button><p class="tiny muted">Community is currently a local prototype. Posts are sample content.</p></aside></div>
+ </section>
+ <section class="app-page" id="page-explore"><div class="community-head"><div><div class="eyebrow">DISCOVER</div><h1>Explore</h1><p class="sub">Find markets, strategies and trading ideas.</p></div></div><div class="explore-grid"><section class="card"><div class="cardhead"><h2>Watchlist</h2><span class="tiny muted">11 instruments</span></div><div class="marketlist">
    <div class="market"><div><div class="mname">Bitcoin</div><div class="msym">BTCUSDT · Crypto</div></div><div class="price">$—</div><div class="change muted">Live data soon</div></div>
    <div class="market"><div><div class="mname">Ethereum</div><div class="msym">ETHUSDT · Crypto</div></div><div class="price">$—</div><div class="change muted">Live data soon</div></div>
    <div class="market"><div><div class="mname">Nasdaq 100</div><div class="msym">NAS100 · Index</div></div><div class="price">—</div><div class="change muted">Live data soon</div></div>
    <div class="market"><div><div class="mname">Gold</div><div class="msym">XAUUSD · Metals</div></div><div class="price">$—</div><div class="change muted">Live data soon</div></div>
    <div class="market"><div><div class="mname">EUR / USD</div><div class="msym">EURUSD · FX</div></div><div class="price">—</div><div class="change muted">Live data soon</div></div>
-  </div></section>
- </div>
- <div class="bottomrow">
-  <section class="card"><div class="cardhead"><h2>Community feed</h2><span class="tag">Preview</span></div>
-   <article class="post" data-post-id="alex-1"><div class="posttop"><div class="avatar">A</div><strong>Alex M.</strong><span>· 18 min ago</span></div><p>Waiting for confirmation before taking the setup. Patience is part of the strategy.</p><span class="tag">Trading mindset</span><div class="post-actions"><button class="reply-toggle" type="button" aria-expanded="false">↩ Reply <span class="reply-count">0</span></button></div><div class="reply-list" hidden></div><form class="reply-form" hidden><input maxlength="500" aria-label="Write a reply" placeholder="Write a reply…"><button type="submit">Reply</button></form></article>
-   <article class="post" data-post-id="sara-1"><div class="posttop"><div class="avatar">S</div><strong>Sara K.</strong><span>· 1 hr ago</span></div><p>Finished reviewing my weekly journal. Process first, results second.</p><span class="tag">Journal</span><div class="post-actions"><button class="reply-toggle" type="button" aria-expanded="false">↩ Reply <span class="reply-count">0</span></button></div><div class="reply-list" hidden></div><form class="reply-form" hidden><input maxlength="500" aria-label="Write a reply" placeholder="Write a reply…"><button type="submit">Reply</button></form></article>
-  </section>
-  <section class="card"><div class="cardhead"><h2>Recent journal</h2><span class="tag">Private preview</span></div>
+  </div></section><div class="card"><h2>Popular topics</h2><p class="topic"># Nasdaq</p><p class="topic"># Gold</p><p class="topic"># ICT</p><p class="topic"># Risk management</p></div></div></section>
+ <section class="app-page" id="page-profile"><div class="community-head"><div><div class="eyebrow">YOUR SPACE</div><h1>Profile & Journal</h1><p class="sub">Your private trading workspace.</p></div></div><section class="card"><div class="cardhead"><h2>Recent journal</h2><span class="tag">Private preview</span></div>
    <div class="journalrow"><div><strong>Nasdaq · NY session</strong><small>Setup review · Waiting for entry</small></div><span class="tiny muted">Today</span></div>
    <div class="journalrow"><div><strong>Gold · London session</strong><small>Market structure notes</small></div><span class="tiny muted">Yesterday</span></div>
    <div class="journalrow"><div><strong>BTC · Weekly review</strong><small>Risk management · Reflection</small></div><span class="tiny muted">Jun 08</span></div>
-  </section>
- </div>
- <div class="notice">Prototype preview: market prices and activity are placeholders. No live market feed, accounts, publishing, or data storage is connected yet.</div>
+  </section><div class="notice">Journal entries are preview content for now.</div></section>
 </main>
+<nav class="bottom-nav" aria-label="Main navigation">
+ <button class="bottom-tab active" data-page="chart"><span>⌁</span><small>Chart</small></button>
+ <button class="bottom-tab" data-page="community"><span>◎</span><small>Community</small></button>
+ <button class="bottom-tab" data-page="explore"><span>⌕</span><small>Explore</small></button>
+ <button class="bottom-tab" data-page="profile"><span>◉</span><small>Profile</small></button>
+</nav>
 </div>
-<footer>© 2026 Tradivo · Beta preview · Trade with a plan.</footer>
+<footer>© 2026 Tradivo · Beta preview</footer>
 </div>
 <script>
-document.getElementById('noteBtn').addEventListener('click',()=>alert('Journal feature is part of the next development step.'));
-document.getElementById('watchBtn').addEventListener('click',()=>document.querySelector('.marketlist').scrollIntoView({behavior:'smooth',block:'center'}));
-function loadTradingView(symbol){
-  const target=document.getElementById('tradingview_chart');
-  target.innerHTML='';
-  if(!window.TradingView){target.innerHTML='<div style="padding:24px;color:#91a0ba">Chart is loading… If it does not appear, check your internet connection or content blocker.</div>';return;}
-  new TradingView.widget({autosize:true,symbol:symbol,interval:'15',timezone:'Etc/UTC',theme:'dark',style:'1',locale:'en',enable_publishing:false,allow_symbol_change:true,hide_side_toolbar:false,withdateranges:true,container_id:'tradingview_chart',backgroundColor:'#0b1220',gridColor:'rgba(145,160,186,0.08)'});
+
+let tradivoChart=null, candleSeries=null;
+function seedDemoCandles(symbol,period='15m'){
+ const now=Math.floor(Date.now()/1000), step=period==='1m'?60:period==='5m'?300:period==='1h'?3600:900;
+ let seed=Array.from(symbol).reduce((a,c)=>a+c.charCodeAt(0),0)+period.length;
+ const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+ let price=symbol.includes('BTC')?68000:symbol.includes('XAU')?4200:symbol.includes('EUR')?1.16:symbol.includes('NDX')?25000:250;
+ const rows=[];
+ for(let i=119;i>=0;i--){const open=price, drift=(rand()-.49)*price*.003;price=Math.max(.0001,price+drift);const close=price,spread=Math.abs(drift)+price*.0005;rows.push({time:now-i*step,open,high:Math.max(open,close)+rand()*spread,low:Math.min(open,close)-rand()*spread,close});}
+ return rows;
 }
-const tvScript=document.createElement('script');tvScript.src='https://s3.tradingview.com/tv.js';tvScript.async=true;tvScript.onload=()=>loadTradingView('NASDAQ:NDX');tvScript.onerror=()=>{document.getElementById('tradingview_chart').innerHTML='<div style="padding:24px;color:#ff9aa5">Could not load TradingView. Please check your connection.</div>';};document.head.appendChild(tvScript);
+function loadTradivoChart(symbol){
+ const target=document.getElementById('tradingview_chart');if(!target)return;
+ if(!window.LightweightCharts){target.innerHTML='<div style="padding:24px;color:#91a0ba">Chart engine is loading…</div>';return;}
+ if(tradivoChart){tradivoChart.remove();tradivoChart=null;}
+ target.innerHTML='';
+ tradivoChart=LightweightCharts.createChart(target,{width:target.clientWidth,height:target.clientHeight,layout:{background:{color:'#0b1220'},textColor:'#91a0ba'},grid:{vertLines:{color:'rgba(145,160,186,.08)'},horzLines:{color:'rgba(145,160,186,.08)'}},rightPriceScale:{borderColor:'#22304a'},timeScale:{borderColor:'#22304a',timeVisible:true},crosshair:{mode:0}});
+ candleSeries=tradivoChart.addCandlestickSeries({upColor:'#32d49a',downColor:'#ff6b7a',borderUpColor:'#32d49a',borderDownColor:'#ff6b7a',wickUpColor:'#32d49a',wickDownColor:'#ff6b7a'});
+ candleSeries.setData(seedDemoCandles(symbol,document.getElementById('chartInterval')?.value||'15m'));
+ tradivoChart.timeScale().fitContent();
+ if(window.ResizeObserver){new ResizeObserver(()=>{if(tradivoChart)tradivoChart.applyOptions({width:target.clientWidth,height:target.clientHeight});}).observe(target);}
+ document.getElementById('chartStatus').textContent='Sample data · Not live';
+}
+const lcScript=document.createElement('script');lcScript.src='https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js';lcScript.async=true;lcScript.onload=()=>loadTradivoChart(document.getElementById('chartSymbol').value);lcScript.onerror=()=>{document.getElementById('tradingview_chart').innerHTML='<div style="padding:24px;color:#ff9aa5">Could not load chart engine. Check your internet connection.</div>';};document.head.appendChild(lcScript);
+document.getElementById('chartSymbol').addEventListener('change',e=>loadTradivoChart(e.target.value));
+document.getElementById('chartInterval').addEventListener('change',()=>loadTradivoChart(document.getElementById('chartSymbol').value));
 document.getElementById('chartSymbol').addEventListener('change',e=>loadTradingView(e.target.value));
+
+
+document.querySelectorAll('.bottom-tab').forEach(tab=>tab.addEventListener('click',()=>{
+ const page=tab.dataset.page;document.querySelectorAll('.bottom-tab').forEach(t=>t.classList.toggle('active',t===tab));
+ document.querySelectorAll('.app-page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
+ if(page==='chart'&&tradivoChart){setTimeout(()=>tradivoChart.applyOptions({width:document.getElementById('tradingview_chart').clientWidth,height:document.getElementById('tradingview_chart').clientHeight}),80);}
+}));
+document.getElementById('newPostBtn')?.addEventListener('click',()=>alert('Post publishing will be connected when the community backend is added.'));
 
 // Community replies are saved in this browser for this prototype.
 const REPLY_KEY='tradivo-community-replies-v1';
