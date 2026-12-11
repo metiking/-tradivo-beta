@@ -160,7 +160,26 @@ footer{font-family:'Vazirmatn',sans-serif;font-size:12px}
 @media(max-width:700px){#page-chart{height:calc(100dvh - 112px);min-height:560px}#page-chart .chart-quote-strip{align-items:flex-start}#page-chart .drawing-toolbar select:first-child{min-width:160px;max-width:100%}}
 @media(max-width:560px){html,body{font-size:14px}.top{padding-inline:13px}.community-head h1{font-size:24px}#page-chart>section.card{padding:8px 7px}#page-chart .chart-quote-strip strong{font-size:22px}#page-chart .chartcontrols select{max-width:132px}}
 
+
+/* Trading terminal layout */
+.chart-workspace{display:grid;grid-template-columns:minmax(0,1fr) 218px;gap:12px;flex:1;min-height:0;direction:ltr}
+.chart-main-area{display:flex;flex-direction:column;min-width:0;min-height:0}
+#page-chart .chartwrap{flex:1;min-height:0;height:auto}
+.chart-watchlist{border:1px solid #263956;border-radius:10px;background:#0a1424;padding:10px;overflow:auto;min-width:0}
+.watchlist-head{display:flex;justify-content:space-between;align-items:center;padding:5px 4px 12px;border-bottom:1px solid #263956;color:#eef3ff;font:13px Inter,Arial,sans-serif}
+.watchlist-head span{font-size:10px;color:#91a0ba}
+.watch-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:transparent;color:#eaf0ff;border:0;border-bottom:1px solid rgba(38,57,86,.65);padding:12px 5px;font-family:Inter,Arial,sans-serif}
+.watch-item.active,.watch-item:hover{background:#172743;border-radius:7px}
+.watch-item span{display:grid;gap:4px}.watch-item b{font-size:12px}.watch-item small{font-size:10px;color:#91a0ba}.watch-item>strong{font-size:10px;color:#9eb4e8}
+.watchlist-note{font:10px/1.7 Inter,Arial,sans-serif;color:#8292ad;padding:12px 4px}
+#page-chart .chartlegend{display:flex;justify-content:space-between;gap:10px}
+#page-chart .chartcontrols select,#page-chart .drawing-toolbar select,#page-chart .drawing-toolbar button{cursor:pointer}
+#page-chart .chartwrap{min-height:360px}
+@media(max-width:850px){.chart-workspace{grid-template-columns:minmax(0,1fr) 170px;gap:8px}.chart-watchlist{padding:7px}}
+@media(max-width:650px){.chart-workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.chart-watchlist{display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;align-items:stretch;max-height:76px;padding:5px}.watchlist-head,.watchlist-note{display:none}.watch-item{flex:0 0 auto;width:auto;min-width:105px;border:1px solid #263956;border-radius:7px;padding:7px 9px}.watch-item small{white-space:nowrap}.watch-item>strong{display:none}#page-chart .chartwrap{min-height:0}.chart-main-area{min-height:0}}
+
 </style>
+<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js';"></script>
 </head>
 <body>
 <div class="app">
@@ -188,7 +207,7 @@ footer{font-family:'Vazirmatn',sans-serif;font-size:12px}
  <button type="button" id="drawUndo" title="Undo last drawing">↶ Undo</button>
  <button type="button" id="drawClear" title="Clear drawings">Clear all</button>
  <span class="draw-hint" id="drawHint">Choose a tool, then draw on the chart</span>
-</div><div class="chartwrap"><div id="tradivo_chart"></div><svg id="drawingLayer" class="drawing-layer" aria-label="Drawing layer"></svg></div><div class="chartlegend"><span>Tradivo · Market data chart</span><span id="chartStatus">Connecting to public feeds…</span></div></section></section>
+</div><div class="chart-workspace"><div class="chart-main-area"><div class="chartwrap"><div id="tradivo_chart"></div><svg id="drawingLayer" class="drawing-layer" aria-label="Drawing layer"></svg></div><div class="chartlegend"><span>Tradivo · Live market chart</span><span id="chartStatus">Loading chart engine…</span></div></div><aside class="chart-watchlist"><div class="watchlist-head"><strong>Watchlist</strong><span>Markets</span></div><button type="button" class="watch-item active" data-chart-symbol="BINANCE:BTCUSDT"><span><b>BTCUSDT</b><small>Bitcoin · Perpetual</small></span><strong>BTC</strong></button><button type="button" class="watch-item" data-chart-symbol="BINANCE:ETHUSDT"><span><b>ETHUSDT</b><small>Ethereum · Perpetual</small></span><strong>ETH</strong></button><button type="button" class="watch-item" data-chart-symbol="BINANCE:LINKUSDT"><span><b>LINKUSDT</b><small>Chainlink · Perpetual</small></span><strong>LINK</strong></button><button type="button" class="watch-item" data-chart-symbol="BINANCE:SOLUSDT"><span><b>SOLUSDT</b><small>Solana · Perpetual</small></span><strong>SOL</strong></button><div class="watchlist-note">Additional markets will appear here when verified data feeds are connected.</div></aside></div></section></section>
  <section class="app-page" id="page-community">
  <div class="community-head"><div><div class="eyebrow">شبکه تریدوو</div><h1>انجمن معامله‌گران</h1><p class="sub">ایده‌ها، ستاپ‌ها و گفتگوهای معامله‌گران</p></div><button class="btn primary" id="newPostBtn">＋ ایجاد پست</button></div>
  <div class="community-layout"><section class="card community-feed"><div class="cardhead"><h2>آخرین گفتگوها</h2><span class="tag">انجمن جدید</span></div>
@@ -313,7 +332,7 @@ function loadTradivoChart(symbol){
  document.getElementById('chartInstrumentName').textContent=name;
  document.getElementById('chartLastPrice').textContent='—';
  document.getElementById('chartPriceChange').textContent='Connecting to public market feeds…';
- if(!window.LightweightCharts){target.innerHTML='<div class="chart-empty"><strong>Chart engine is loading…</strong><span>Wait a moment and retry.</span></div>';return;}
+ if(!window.LightweightCharts){target.innerHTML='<div class="chart-empty"><strong>Chart library did not load</strong><span>Check access to the chart CDN, then refresh the page. No sample candles are shown.</span><button type="button" class="btn" onclick="loadTradivoChart(document.getElementById(\'chartSymbol\').value)">Retry chart</button></div>';setChartSource('Chart library unavailable');return;}
  tradivoChart=LightweightCharts.createChart(target,{width:Math.max(300,target.clientWidth),height:Math.max(300,target.clientHeight),layout:{background:{color:'#0b1220'},textColor:'#91a0ba',fontFamily:'Inter,system-ui,sans-serif'},grid:{vertLines:{color:'rgba(145,160,186,.07)'},horzLines:{color:'rgba(145,160,186,.07)'}},rightPriceScale:{borderColor:'#22304a',scaleMargins:{top:.08,bottom:.25}},timeScale:{borderColor:'#22304a',timeVisible:true,secondsVisible:false,rightOffset:8},crosshair:{mode:0,vertLine:{color:'#8298c2',width:1,style:2},horzLine:{color:'#8298c2',width:1,style:2}},handleScroll:{mouseWheel:true,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:false},handleScale:{mouseWheel:true,pinch:true,axisPressedMouseMove:true}});
  candleSeries=tradivoChart.addCandlestickSeries({upColor:'#32d49a',downColor:'#ff6b7a',borderUpColor:'#32d49a',borderDownColor:'#ff6b7a',wickUpColor:'#32d49a',wickDownColor:'#ff6b7a',priceLineVisible:true,lastValueVisible:true});
  volumeSeries=tradivoChart.addHistogramSeries({priceScaleId:'volume',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});
@@ -523,6 +542,15 @@ document.querySelectorAll('.post[data-post-id]').forEach(post=>{
  window.addEventListener('resize',()=>{});
  restore();active();
 })();
+
+document.getElementById('chartSymbol')?.addEventListener('change',e=>{document.querySelectorAll('.watch-item').forEach(b=>b.classList.toggle('active',b.dataset.chartSymbol===e.target.value));loadTradivoChart(e.target.value);});
+document.getElementById('chartInterval')?.addEventListener('change',()=>loadTradivoChart(document.getElementById('chartSymbol').value));
+document.querySelectorAll('.watch-item').forEach(button=>button.addEventListener('click',()=>{const symbol=button.dataset.chartSymbol;document.getElementById('chartSymbol').value=symbol;document.querySelectorAll('.watch-item').forEach(b=>b.classList.toggle('active',b===button));loadTradivoChart(symbol);}));
+document.getElementById('fitChart')?.addEventListener('click',()=>{if(tradivoChart)tradivoChart.timeScale().fitContent();});
+document.getElementById('toggleVolume')?.addEventListener('click',e=>{const on=e.currentTarget.classList.toggle('active');if(volumeSeries)volumeSeries.applyOptions({visible:on});});
+document.getElementById('toggleSma20')?.addEventListener('click',e=>{const on=e.currentTarget.classList.toggle('active');if(sma20Series)sma20Series.applyOptions({visible:on});});
+document.getElementById('toggleSma50')?.addEventListener('click',e=>{const on=e.currentTarget.classList.toggle('active');if(sma50Series)sma50Series.applyOptions({visible:on});});
+requestAnimationFrame(()=>loadTradivoChart(document.getElementById('chartSymbol')?.value||'BINANCE:BTCUSDT'));
 
 </script>
 </body></html>
