@@ -1,10 +1,13 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1020">
-<title>Tradivo — Trading workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Tradivo — فضای معاملاتی</title>
 <style>
 :root{--bg:#0b1020;--panel:#111a2e;--panel2:#0e1729;--line:#22304a;--text:#edf3ff;--muted:#91a0ba;--green:#32d49a;--red:#ff6b7a;--blue:#7297ff;--gold:#e8bd67}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#1b2b50 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -96,13 +99,74 @@ footer{padding:8px 0 4px}
 .chart-indicators{display:flex;gap:6px;flex-wrap:wrap}.indicator-toggle{border:1px solid var(--line);border-radius:7px;background:#111a2e;color:#aab8d0;padding:7px 10px;font-size:10px}.indicator-toggle.active{background:#26395d;color:#fff;border-color:#5876bd}
 .community-feed{min-height:320px}.community-empty{min-height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}.community-empty-icon{width:48px;height:48px;border:1px solid #334969;border-radius:50%;display:grid;place-items:center;color:#9eb4e8;font-size:26px;margin-bottom:12px}.community-empty h3{margin:0 0 7px;font-size:16px}.community-empty p{max-width:380px;color:#aab8d0;font-size:12px;line-height:1.6;margin:0 0 7px}.community-empty span{color:var(--muted);font-size:11px}
 @media(max-width:560px){.chart-quote-strip{align-items:flex-start;flex-direction:column}.chart-indicators{width:100%}.indicator-toggle{flex:1;padding:8px 5px}}
+
+/* Persian interface + refined chart workspace */
+:root{--bg:#080e1a;--panel:#101a2d;--line:#253550;--text:#eef3ff;--muted:#a3b1c9}
+html,body{min-height:100%;font-family:'Vazirmatn',Tahoma,Arial,sans-serif;font-size:15px}
+body{direction:rtl;text-align:right;background:radial-gradient(ellipse at 50% -30%,#1b3157 0,transparent 48%),#080e1a}
+button,input,select,textarea{font-family:inherit}
+.top{direction:rtl;padding-inline:24px}
+.topright{direction:rtl;font-size:13px}
+.app-page{direction:rtl;text-align:right}
+.community-head{direction:rtl}
+.community-head h1{font-size:28px;font-weight:800;letter-spacing:0}
+.eyebrow{font-size:12px;letter-spacing:0;font-weight:800}
+.sub{font-size:14px;line-height:1.9}
+.card{border-color:#263956;background:linear-gradient(145deg,rgba(17,29,50,.98),rgba(10,19,34,.98));box-shadow:0 12px 36px rgba(0,0,0,.14)}
+.btn{font-size:14px;padding:10px 16px}
+.btn.primary{box-shadow:0 5px 18px rgba(102,136,255,.2)}
+.bottom-nav{direction:rtl}
+.bottom-tab small{font-family:'Vazirmatn',sans-serif;font-size:12px;font-weight:600}
+.market-summary,.market-tools,.markets-card,.market-footnote{direction:rtl}
+.market-summary{padding:16px 18px}
+.market-summary strong{font-size:16px}
+.feed-status,.coverage small,.market-footnote{font-size:12px;line-height:1.9}
+.market-tools input{font-family:'Vazirmatn',sans-serif;font-size:14px}
+.market-filter{font-family:'Vazirmatn',sans-serif;font-size:13px;padding:8px 13px}
+.markets-heading{font-size:12px}
+.market-identity b{font-size:15px}
+.market-identity small{font-size:12px}
+.market-row .price{font-size:15px}
+.market-row .change,.market-open{font-size:12px}
+.community-side h3,.cardhead h2{font-size:16px}
+.topic{font-family:'Vazirmatn',sans-serif;font-size:13px}
+.community-empty h3{font-size:18px}
+.community-empty p,.community-empty span{font-size:13px;line-height:2}
+.journalrow strong{font-size:14px}
+.journalrow small,.tiny,.notice{font-size:13px;line-height:1.9}
+footer{font-family:'Vazirmatn',sans-serif;font-size:12px}
+/* Keep the entire chart terminal and every chart tool in English/LTR. */
+#page-chart{direction:ltr;text-align:left;background:#080e1a}
+#page-chart>section.card{background:linear-gradient(180deg,#0d1729,#091321);border-color:#263956}
+#page-chart .cardhead{direction:ltr;align-items:center;padding:4px 2px 10px;border-bottom:1px solid #22334f}
+#page-chart .cardhead h2{font-family:Inter,Arial,sans-serif;font-size:17px;font-weight:700;letter-spacing:.2px}
+#page-chart .chartcontrols,#page-chart .chart-quote-strip,#page-chart .drawing-toolbar,#page-chart .chartlegend{direction:ltr;font-family:Inter,Arial,sans-serif}
+#page-chart .chartcontrols select{font-size:13px;min-height:38px;background:#14223a;border-color:#2b4164}
+#page-chart .chart-quote-strip{padding:12px 4px 14px}
+#page-chart .chart-quote-strip small{font-size:12px}
+#page-chart .chart-quote-strip strong{font-size:25px;letter-spacing:.2px}
+#page-chart .chart-quote-strip span{font-size:12px}
+#page-chart .indicator-toggle{font-size:12px;padding:8px 13px}
+#page-chart .drawing-toolbar{padding:10px;gap:8px;background:#101d32;border-color:#2b4164;border-radius:10px}
+#page-chart .drawing-toolbar select,#page-chart .drawing-toolbar button{font-family:Inter,Arial,sans-serif;font-size:12px;min-height:36px}
+#page-chart .drawing-toolbar select:first-child{min-width:190px}
+#page-chart .drawing-toolbar button{padding:7px 12px}
+#page-chart .draw-hint{font-family:Inter,Arial,sans-serif;font-size:11px}
+#page-chart .chartwrap{background:#080f1c;border-color:#263956;box-shadow:inset 0 0 0 1px rgba(255,255,255,.015)}
+#page-chart .chartlegend{font-size:11px;padding:10px 3px;color:#a3b1c9}
+#page-chart #chartStatus{font-size:11px}
+#page-chart .chart-empty{font-family:Inter,Arial,sans-serif;direction:ltr}
+@media(min-width:900px){#page-chart{height:calc(100dvh - 120px);min-height:650px}#page-chart>section.card{padding:14px 18px 10px}#page-chart .chartwrap{min-height:420px}}
+@media(max-width:700px){#page-chart{height:calc(100dvh - 112px);min-height:560px}#page-chart .chart-quote-strip{align-items:flex-start}#page-chart .drawing-toolbar select:first-child{min-width:160px;max-width:100%}}
+@media(max-width:560px){html,body{font-size:14px}.top{padding-inline:13px}.community-head h1{font-size:24px}#page-chart>section.card{padding:8px 7px}#page-chart .chart-quote-strip strong{font-size:22px}#page-chart .chartcontrols select{max-width:132px}}
+
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top">
  <div class="brand">tradivo<span>.</span></div>
- <div class="topright"><div class="pill">Demo workspace</div><div class="avatar">M</div></div>
+ <div class="topright"><div class="pill">فضای آزمایشی</div><div class="avatar">M</div></div>
 </header>
 <div class="layout single-layout">
 
@@ -126,21 +190,21 @@ footer{padding:8px 0 4px}
  <span class="draw-hint" id="drawHint">Choose a tool, then draw on the chart</span>
 </div><div class="chartwrap"><div id="tradivo_chart"></div><svg id="drawingLayer" class="drawing-layer" aria-label="Drawing layer"></svg></div><div class="chartlegend"><span>Tradivo · Market data chart</span><span id="chartStatus">Connecting to public feeds…</span></div></section></section>
  <section class="app-page" id="page-community">
- <div class="community-head"><div><div class="eyebrow">TRADIVO SOCIAL</div><h1>Community</h1><p class="sub">Ideas, setups and conversations from traders.</p></div><button class="btn primary" id="newPostBtn">＋ Create post</button></div>
- <div class="community-layout"><section class="card community-feed"><div class="cardhead"><h2>Community feed</h2><span class="tag">New community</span></div>
-  <div class="community-empty"><div class="community-empty-icon">◎</div><h3>No posts yet</h3><p>There are no member posts in this community yet. Sample profiles and fictional posts have been removed.</p><span>Be the first to share a setup or market idea.</span></div>
- </section><aside class="card community-side"><h3>Explore topics</h3><button class="topic"># ICT Concepts</button><button class="topic"># Trade setups</button><button class="topic"># Psychology</button><button class="topic"># Market analysis</button><button class="topic"># Journaling</button><p class="tiny muted">Member profiles and shared posts will appear here when real accounts and the community backend are connected.</p></aside></div>
+ <div class="community-head"><div><div class="eyebrow">شبکه تریدوو</div><h1>انجمن معامله‌گران</h1><p class="sub">ایده‌ها، ستاپ‌ها و گفتگوهای معامله‌گران</p></div><button class="btn primary" id="newPostBtn">＋ ایجاد پست</button></div>
+ <div class="community-layout"><section class="card community-feed"><div class="cardhead"><h2>آخرین گفتگوها</h2><span class="tag">انجمن جدید</span></div>
+  <div class="community-empty"><div class="community-empty-icon">◎</div><h3>هنوز پستی منتشر نشده</h3><p>هنوز اعضا پستی در انجمن منتشر نکرده‌اند.</p><span>اولین نفری باش که یک ستاپ یا تحلیل بازار را به اشتراک می‌گذارد.</span></div>
+ </section><aside class="card community-side"><h3>موضوعات انجمن</h3><button class="topic"># ICT Concepts</button><button class="topic"># Trade setups</button><button class="topic"># Psychology</button><button class="topic"># Market analysis</button><button class="topic"># Journaling</button><p class="tiny muted">با اتصال حساب‌های کاربری و سرور انجمن، پروفایل اعضا و پست‌ها اینجا نمایش داده می‌شوند.</p></aside></div>
 </section>
 <section class="app-page" id="page-explore">
- <div class="community-head"><div><div class="eyebrow">MARKET DISCOVERY</div><h1>Explore Markets</h1><p class="sub">All 11 Tradivo beta markets in one place.</p></div></div>
- <div class="market-summary card"><div><strong>Market watch</strong><span id="marketFeedStatus" class="feed-status">Connecting to Binance Futures…</span></div><div class="coverage"><b id="liveCoverage">0 / 11</b><small>live feeds</small></div></div>
- <div class="market-tools"><input id="marketSearch" type="search" placeholder="Search Bitcoin, Gold, Nasdaq…" aria-label="Search markets"><div class="market-filters"><button class="market-filter active" data-filter="all">All</button><button class="market-filter" data-filter="crypto">Crypto</button><button class="market-filter" data-filter="indices">Indices</button><button class="market-filter" data-filter="commodities">Commodities</button><button class="market-filter" data-filter="forex">Forex</button></div></div>
- <section class="card markets-card"><div class="markets-heading"><span>Instrument</span><span>Last price</span><span>24h change</span><span></span></div><div class="marketlist" id="exploreMarkets">
-  <button class="market market-row" data-market="BTCUSDT" data-category="crypto" data-chart="BINANCE:BTCUSDT"><span class="market-identity"><b>Bitcoin</b><small>BTCUSDT · Binance Perpetual</small></span><strong class="price" id="price-BTCUSDT">—</strong><span class="change muted" id="change-BTCUSDT">Connecting…</span><span class="market-open">Open chart ↗</span></button>
+ <div class="community-head"><div><div class="eyebrow">جست‌وجوی بازارها</div><h1>بازارها</h1><p class="sub">تمام ۱۱ بازار نسخه آزمایشی تریدوو در یک‌جا</p></div></div>
+ <div class="market-summary card"><div><strong>دیده‌بان بازار</strong><span id="marketFeedStatus" class="feed-status">Connecting to Binance Futures…</span></div><div class="coverage"><b id="liveCoverage">0 / 11</b><small>بازار زنده</small></div></div>
+ <div class="market-tools"><input id="marketSearch" type="search" placeholder="جست‌وجوی نماد یا بازار…" aria-label="Search markets"><div class="market-filters"><button class="market-filter active" data-filter="all">همه</button><button class="market-filter" data-filter="crypto">ارز دیجیتال</button><button class="market-filter" data-filter="indices">شاخص‌ها</button><button class="market-filter" data-filter="commodities">کالاها</button><button class="market-filter" data-filter="forex">فارکس</button></div></div>
+ <section class="card markets-card"><div class="markets-heading"><span>نماد</span><span>آخرین قیمت</span><span>تغییر ۲۴ ساعته</span><span></span></div><div class="marketlist" id="exploreMarkets">
+  <button class="market market-row" data-market="BTCUSDT" data-category="crypto" data-chart="BINANCE:BTCUSDT"><span class="market-identity"><b>Bitcoin</b><small>BTCUSDT · Binance Perpetual</small></span><strong class="price" id="price-BTCUSDT">—</strong><span class="change muted" id="change-BTCUSDT">در حال اتصال…</span><span class="market-open">مشاهده نمودار ↗</span></button>
   <button class="market market-row" data-market="ETHUSDT" data-category="crypto" data-chart="BINANCE:ETHUSDT"><span class="market-identity"><b>Ethereum</b><small>ETHUSDT · Binance Perpetual</small></span><strong class="price" id="price-ETHUSDT">—</strong><span class="change muted" id="change-ETHUSDT">Connecting…</span><span class="market-open">Open chart ↗</span></button>
   <button class="market market-row" data-market="LINKUSDT" data-category="crypto" data-chart="BINANCE:LINKUSDT"><span class="market-identity"><b>Chainlink</b><small>LINKUSDT · Binance Perpetual</small></span><strong class="price" id="price-LINKUSDT">—</strong><span class="change muted" id="change-LINKUSDT">Connecting…</span><span class="market-open">Open chart ↗</span></button>
   <button class="market market-row" data-market="SOLUSDT" data-category="crypto" data-chart="BINANCE:SOLUSDT"><span class="market-identity"><b>Solana</b><small>SOLUSDT · Binance Perpetual</small></span><strong class="price" id="price-SOLUSDT">—</strong><span class="change muted" id="change-SOLUSDT">Connecting…</span><span class="market-open">Open chart ↗</span></button>
-  <button class="market market-row" data-market="XAUUSD" data-category="commodities" data-chart="OANDA:XAUUSD"><span class="market-identity"><b>Gold / USD</b><small>XAUUSD · Metals</small></span><strong class="price">—</strong><span class="change feed-needed">Feed required</span><span class="market-open">Open chart ↗</span></button>
+  <button class="market market-row" data-market="XAUUSD" data-category="commodities" data-chart="OANDA:XAUUSD"><span class="market-identity"><b>Gold / USD</b><small>XAUUSD · Metals</small></span><strong class="price">—</strong><span class="change feed-needed">نیازمند منبع داده</span><span class="market-open">Open chart ↗</span></button>
   <button class="market market-row" data-market="NAS100" data-category="indices" data-chart="NASDAQ:NDX"><span class="market-identity"><b>Nasdaq 100</b><small>NAS100 · Index</small></span><strong class="price">—</strong><span class="change feed-needed">Feed required</span><span class="market-open">Open chart ↗</span></button>
   <button class="market market-row" data-market="US30" data-category="indices" data-chart="TVC:DJI"><span class="market-identity"><b>Dow Jones</b><small>US30 · Index</small></span><strong class="price">—</strong><span class="change feed-needed">Feed required</span><span class="market-open">Open chart ↗</span></button>
   <button class="market market-row" data-market="SPX" data-category="indices" data-chart="SP:SPX"><span class="market-identity"><b>S&amp;P 500</b><small>SPX · Index</small></span><strong class="price">—</strong><span class="change feed-needed">Feed required</span><span class="market-open">Open chart ↗</span></button>
@@ -148,21 +212,21 @@ footer{padding:8px 0 4px}
   <button class="market market-row" data-market="USOIL" data-category="commodities" data-chart="NYMEX:CL1!"><span class="market-identity"><b>Crude Oil</b><small>USOIL · Energy</small></span><strong class="price">—</strong><span class="change feed-needed">Feed required</span><span class="market-open">Open chart ↗</span></button>
   <button class="market market-row" data-market="EURUSD" data-category="forex" data-chart="FX:EURUSD"><span class="market-identity"><b>EUR / USD</b><small>EURUSD · Forex</small></span><strong class="price">—</strong><span class="change feed-needed">Feed required</span><span class="market-open">Open chart ↗</span></button>
  </div></section>
- <p class="market-footnote">Crypto quotes use Binance USDⓈ-M perpetual market streams. The other seven markets are listed, but their live prices and candles will appear only after a licensed market-data provider and secure server feed are connected. No placeholder prices are shown.</p>
-</section><section class="app-page" id="page-profile"><div class="community-head"><div><div class="eyebrow">YOUR SPACE</div><h1>Profile & Journal</h1><p class="sub">Your private trading workspace.</p></div></div><section class="card"><div class="cardhead"><h2>Recent journal</h2><span class="tag">Private preview</span></div>
-   <div class="journalrow"><div><strong>Nasdaq · NY session</strong><small>Setup review · Waiting for entry</small></div><span class="tiny muted">Today</span></div>
-   <div class="journalrow"><div><strong>Gold · London session</strong><small>Market structure notes</small></div><span class="tiny muted">Yesterday</span></div>
-   <div class="journalrow"><div><strong>BTC · Weekly review</strong><small>Risk management · Reflection</small></div><span class="tiny muted">Jun 08</span></div>
-  </section><div class="notice">Journal entries are preview content for now.</div></section>
+ <p class="market-footnote">قیمت زنده چهار بازار رمزارزی از جریان داده Binance دریافت می‌شود. برای نمایش قیمت و کندل هفت بازار دیگر، اتصال منبع داده دارای مجوز و سرور امن لازم است. هیچ قیمت ساختگی نمایش داده نمی‌شود.</p>
+</section><section class="app-page" id="page-profile"><div class="community-head"><div><div class="eyebrow">فضای شخصی</div><h1>پروفایل و ژورنال</h1><p class="sub">فضای شخصی معاملات و یادداشت‌ها</p></div></div><section class="card"><div class="cardhead"><h2>یادداشت‌های اخیر</h2><span class="tag">پیش‌نمایش خصوصی</span></div>
+   <div class="journalrow"><div><strong>Nasdaq · NY session</strong><small>بررسی ستاپ · انتظار برای ورود</small></div><span class="tiny muted">امروز</span></div>
+   <div class="journalrow"><div><strong>Gold · London session</strong><small>یادداشت ساختار بازار</small></div><span class="tiny muted">دیروز</span></div>
+   <div class="journalrow"><div><strong>BTC · Weekly review</strong><small>مدیریت ریسک · مرور معامله</small></div><span class="tiny muted">Jun 08</span></div>
+  </section><div class="notice">بخش ژورنال فعلاً در حالت پیش‌نمایش است.</div></section>
 </main>
-<nav class="bottom-nav" aria-label="Main navigation">
- <button class="bottom-tab active" data-page="chart"><span>⌁</span><small>Chart</small></button>
- <button class="bottom-tab" data-page="community"><span>◎</span><small>Community</small></button>
- <button class="bottom-tab" data-page="explore"><span>⌕</span><small>Explore</small></button>
- <button class="bottom-tab" data-page="profile"><span>◉</span><small>Profile</small></button>
+<nav class="bottom-nav" aria-label="ناوبری اصلی">
+ <button class="bottom-tab active" data-page="chart"><span>⌁</span><small>نمودار</small></button>
+ <button class="bottom-tab" data-page="community"><span>◎</span><small>انجمن</small></button>
+ <button class="bottom-tab" data-page="explore"><span>⌕</span><small>بازارها</small></button>
+ <button class="bottom-tab" data-page="profile"><span>◉</span><small>پروفایل</small></button>
 </nav>
 </div>
-<footer>© 2026 Tradivo · Beta preview</footer>
+<footer>© ۲۰۲۶ تریدوو · نسخه آزمایشی</footer>
 </div>
 <script>
 
