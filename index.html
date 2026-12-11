@@ -597,55 +597,64 @@ function startChartStream(pair,interval,token,sourceIndex=0){
   ws.onclose=()=>{if(token===chartLoadToken&&chartSocket===ws)startChartStream(pair,interval,token,sourceIndex+1);};
  }catch(e){startChartStream(pair,interval,token,sourceIndex+1);}
 }
+let tradivoTradingViewWidget=null, tradingViewScriptPromise=null;
+function loadTradingViewLibrary(){
+ if(window.TradingView&&window.TradingView.widget)return Promise.resolve();
+ if(tradingViewScriptPromise)return tradingViewScriptPromise;
+ tradingViewScriptPromise=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='https://s3.tradingview.com/tv.js';
+  script.async=true;
+  script.onload=()=>window.TradingView&&window.TradingView.widget?resolve():reject(new Error('TradingView widget API unavailable'));
+  script.onerror=()=>reject(new Error('TradingView library could not load'));
+  document.head.appendChild(script);
+ });
+ return tradingViewScriptPromise;
+}
 function loadTradivoChart(symbol){
- const token=++chartLoadToken,target=document.getElementById('tradivo_chart');
+ const target=document.getElementById('tradivo_chart');
  if(!target)return;
  if(chartSocket){try{chartSocket.onclose=null;chartSocket.close();}catch(e){}chartSocket=null;}
  if(chartPollTimer){clearInterval(chartPollTimer);chartPollTimer=null;}
  if(chartResizeObserver){chartResizeObserver.disconnect();chartResizeObserver=null;}
- if(tradivoChart){tradivoChart.remove();tradivoChart=null;}
- chartBars=[];target.innerHTML='';
+ if(tradivoChart){try{tradivoChart.remove();}catch(e){}tradivoChart=null;}
  const name=chartNames[symbol]||symbol;
- document.getElementById('chartInstrumentName').textContent=name;
- document.getElementById('chartLastPrice').textContent='—';
- document.getElementById('chartPriceChange').textContent='Connecting to public market feeds…';
- if(!window.LightweightCharts){target.innerHTML='<div class="chart-empty"><strong>Chart library did not load</strong><span>Check access to the chart CDN, then refresh the page. No sample candles are shown.</span><button type="button" class="btn" onclick="loadTradivoChart(document.getElementById(\'chartSymbol\').value)">Retry chart</button></div>';setChartSource('Chart library unavailable');return;}
- tradivoChart=LightweightCharts.createChart(target,{width:Math.max(300,target.clientWidth),height:Math.max(300,target.clientHeight),layout:{background:{color:'#0b1220'},textColor:'#91a0ba',fontFamily:'Inter,system-ui,sans-serif'},grid:{vertLines:{color:'rgba(145,160,186,.07)'},horzLines:{color:'rgba(145,160,186,.07)'}},rightPriceScale:{borderColor:'#22304a',scaleMargins:{top:.08,bottom:.25}},timeScale:{borderColor:'#22304a',timeVisible:true,secondsVisible:false,rightOffset:8},crosshair:{mode:0,vertLine:{color:'#8298c2',width:1,style:2},horzLine:{color:'#8298c2',width:1,style:2}},handleScroll:{mouseWheel:true,pressedMouseMove:true,horzTouchDrag:true,vertTouchDrag:false},handleScale:{mouseWheel:true,pinch:true,axisPressedMouseMove:true}});
- candleSeries=tradivoChart.addCandlestickSeries({upColor:'#32d49a',downColor:'#ff6b7a',borderUpColor:'#32d49a',borderDownColor:'#ff6b7a',wickUpColor:'#32d49a',wickDownColor:'#ff6b7a',priceLineVisible:true,lastValueVisible:true});
- volumeSeries=tradivoChart.addHistogramSeries({priceScaleId:'volume',priceFormat:{type:'volume'},lastValueVisible:false,priceLineVisible:false});
- tradivoChart.priceScale('volume').applyOptions({scaleMargins:{top:.82,bottom:0},visible:false});
- sma20Series=tradivoChart.addLineSeries({color:'#e8bd67',lineWidth:1,priceLineVisible:false,lastValueVisible:false,visible:document.getElementById('toggleSma20').classList.contains('active')});
- sma50Series=tradivoChart.addLineSeries({color:'#8daaff',lineWidth:1,priceLineVisible:false,lastValueVisible:false,visible:document.getElementById('toggleSma50').classList.contains('active')});
- volumeSeries.applyOptions({visible:document.getElementById('toggleVolume').classList.contains('active')});
  const interval=document.getElementById('chartInterval')?.value||'15m';
- const match=symbol.match(/^BINANCE:(BTCUSDT|ETHUSDT|LINKUSDT|SOLUSDT)$/);
- setChartSource('Loading historical candles…');
- fetchChartBars(symbol,interval).then(result=>{
+ const intervals={'1m':'1','5m':'5','15m':'15','1h':'60','4h':'240','1d':'D'};
+ const token=++chartLoadToken;
+ document.getElementById('chartInstrumentName').textContent=name;
+ document.getElementById('chartLastPrice').textContent='TradingView';
+ document.getElementById('chartPriceChange').textContent='Official TradingView advanced chart · loading…';
+ setChartSource('Loading TradingView chart…');
+ target.innerHTML='';
+ const mount=document.createElement('div');
+ mount.id='tradivo_tv_widget_'+token;
+ mount.style.cssText='width:100%;height:100%;min-height:320px';
+ target.appendChild(mount);
+ loadTradingViewLibrary().then(()=>{
   if(token!==chartLoadToken)return;
-  paintChartData(result.rows);tradivoChart.timeScale().fitContent();
-  const last=result.rows[result.rows.length-1];
-  if(last)setChartQuote(symbol,result.meta&&result.meta.regularMarketPrice||last.close,result.meta&&result.meta.chartPreviousClose?((result.meta.regularMarketPrice||last.close)/result.meta.chartPreviousClose-1)*100:null,result.source+' · '+interval);
-  setChartSource(result.source+' · historical loaded');
-  if(match)startChartStream(match[1],interval,token,result.source==='Binance USDⓈ-M Perpetual'?0:result.source==='Binance Spot'?1:result.source==='Bybit Linear'?2:3);
-  else{
-   setChartSource(result.source+' · updates every 20s (may be delayed)');
-   chartPollTimer=setInterval(async()=>{
-    if(token!==chartLoadToken)return;
-    try{const fresh=await fetchChartBars(symbol,interval);if(token!==chartLoadToken)return;
-     const bar=fresh.rows[fresh.rows.length-1];if(bar)updateChartBar(bar);
-     if(fresh.meta&&fresh.meta.regularMarketPrice)setChartQuote(symbol,fresh.meta.regularMarketPrice,fresh.meta.chartPreviousClose?((fresh.meta.regularMarketPrice/fresh.meta.chartPreviousClose)-1)*100:null,fresh.source+' · delayed polling');
-    }catch(e){setChartSource('Yahoo Finance temporarily unavailable · retrying');}
-   },20000);
+  try{
+   tradivoTradingViewWidget=new TradingView.widget({
+    autosize:true,symbol:symbol,interval:intervals[interval]||'15',
+    timezone:'Etc/UTC',theme:'dark',style:'1',locale:'en',
+    toolbar_bg:'#0b1220',enable_publishing:false,hide_top_toolbar:false,
+    hide_legend:false,save_image:false,allow_symbol_change:false,
+    withdateranges:true,details:false,hotlist:false,calendar:false,
+    hide_side_toolbar:false,studies:[],container_id:mount.id
+   });
+   document.getElementById('chartPriceChange').textContent='TradingView data feed · symbol '+symbol;
+   setChartSource('TradingView Advanced Chart · '+interval+' · '+symbol);
+  }catch(error){
+   target.innerHTML='<div class="chart-empty"><strong>TradingView chart could not start</strong><span>Refresh the page or check whether TradingView is accessible on this network.</span></div>';
+   setChartSource('TradingView widget initialization failed');
   }
  }).catch(()=>{
   if(token!==chartLoadToken)return;
-  setChartSource('Public candle sources unavailable');
-  target.innerHTML='<div class="chart-empty"><strong>Could not load market candles</strong><span>Binance, Bybit, Kraken, Coinbase or Yahoo Finance did not return data. Check your connection and retry.</span></div>';
+  target.innerHTML='<div class="chart-empty"><strong>TradingView is unavailable</strong><span>The TradingView chart library could not be reached. Check your connection or try again later.</span><button type="button" class="btn" onclick="loadTradivoChart(document.getElementById(\'chartSymbol\').value)">Retry chart</button></div>';
+  setChartSource('TradingView script unavailable');
  });
- if(window.ResizeObserver){chartResizeObserver=new ResizeObserver(()=>{if(tradivoChart&&token===chartLoadToken)tradivoChart.applyOptions({width:Math.max(300,target.clientWidth),height:Math.max(300,target.clientHeight)});});chartResizeObserver.observe(target);}
 }
-const marketSocketUrl='wss://fstream.binance.com/stream?streams=btcusdt@ticker/ethusdt@ticker/linkusdt@ticker/solusdt@ticker';
-let marketSocket=null,marketRetry=0,liveSymbols=new Set(),lastBinanceQuoteAt={};
+
 function fmtMarketPrice(value){const n=Number(value);return n>=1000?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):n>=1?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4}):n.toLocaleString('en-US',{minimumFractionDigits:4,maximumFractionDigits:6});}
 
 const TRADIVO_ALERT_KEY='tradivo-price-alerts-v1';
@@ -755,7 +764,7 @@ document.querySelectorAll('.market-filter').forEach(btn=>btn.addEventListener('c
 document.querySelectorAll('.bottom-tab').forEach(tab=>tab.addEventListener('click',()=>{
  const page=tab.dataset.page;document.querySelectorAll('.bottom-tab').forEach(t=>t.classList.toggle('active',t===tab));
  document.querySelectorAll('.app-page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
- if(page==='chart'&&tradivoChart){setTimeout(()=>tradivoChart.applyOptions({width:document.getElementById('tradivo_chart').clientWidth,height:document.getElementById('tradivo_chart').clientHeight}),80);}
+ if(page==='chart'&&tradivoTradingViewWidget){setTimeout(()=>{try{window.dispatchEvent(new Event('resize'));}catch(e){}},80);}
 }));
 document.getElementById('newPostBtn')?.addEventListener('click',()=>alert('Creating posts will be enabled when real member accounts and the community backend are connected.'));
 
@@ -903,7 +912,7 @@ renderChartSymbolResults();
 document.getElementById('chartSymbol')?.addEventListener('change',e=>{document.querySelectorAll('.watch-item').forEach(b=>b.classList.toggle('active',b.dataset.chartSymbol===e.target.value));loadTradivoChart(e.target.value);});
 document.getElementById('chartInterval')?.addEventListener('change',()=>loadTradivoChart(document.getElementById('chartSymbol').value));
 document.querySelectorAll('.watch-item').forEach(button=>button.addEventListener('click',()=>{const symbol=button.dataset.chartSymbol;document.getElementById('chartSymbol').value=symbol;document.querySelectorAll('.watch-item').forEach(b=>b.classList.toggle('active',b===button));loadTradivoChart(symbol);}));
-document.getElementById('fitChart')?.addEventListener('click',()=>{if(tradivoChart)tradivoChart.timeScale().fitContent();});
+document.getElementById('fitChart')?.addEventListener('click',()=>{try{if(tradivoTradingViewWidget)tradivoTradingViewWidget.chart().fitContent();}catch(e){}});
 document.getElementById('toggleVolume')?.addEventListener('click',e=>{const on=e.currentTarget.classList.toggle('active');if(volumeSeries)volumeSeries.applyOptions({visible:on});});
 document.getElementById('toggleSma20')?.addEventListener('click',e=>{const on=e.currentTarget.classList.toggle('active');if(sma20Series)sma20Series.applyOptions({visible:on});});
 document.getElementById('toggleSma50')?.addEventListener('click',e=>{const on=e.currentTarget.classList.toggle('active');if(sma50Series)sma50Series.applyOptions({visible:on});});
