@@ -17,6 +17,17 @@ main{min-width:0}.heading{display:flex;justify-content:space-between;align-items
 footer{padding:24px 0 8px;text-align:center;color:#64738d;font-size:11px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:4px;padding:8px}.navlabel,.sidefoot{display:none}.nav{white-space:nowrap;margin:0}.mainrow{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.app{padding:14px}.top{align-items:flex-start}.topright .pill{display:none}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:23px}.stats{gap:9px}.statvalue{font-size:20px}.bottomrow{grid-template-columns:1fr}.actions{width:100%}.actions .btn{flex:1}}
+
+.drawing-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0 0 10px;padding:9px;background:#0d1729;border:1px solid var(--line);border-radius:10px}
+.drawing-toolbar select,.drawing-toolbar button,.drawing-toolbar input{background:#17233b;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font:inherit;font-size:12px}
+.drawing-toolbar input[type=color]{width:34px;height:32px;padding:3px}
+.drawing-toolbar button:hover{border-color:var(--blue)}
+.draw-hint{font-size:10px;color:var(--muted);margin-left:auto}
+.chartwrap{isolation:isolate}
+.drawing-layer{position:absolute;inset:0;width:100%;height:100%;z-index:5;overflow:hidden;pointer-events:none;touch-action:none}
+.drawing-layer.active{pointer-events:auto;cursor:crosshair}
+.drawing-layer .drawing{vector-effect:non-scaling-stroke}
+@media(max-width:560px){.drawing-toolbar{gap:5px}.draw-hint{width:100%;margin-left:0}.drawing-toolbar select{max-width:48%}}
 </style>
 </head>
 <body>
@@ -47,7 +58,24 @@ footer{padding:24px 0 8px;text-align:center;color:#64738d;font-size:11px}
   <div class="card"><div class="statname">Community updates</div><div class="statvalue">12</div><div class="tiny positive">Your feed is ready</div></div>
  </section>
  <div class="mainrow">
-  <section class="card"><div class="cardhead"><h2>Live market chart</h2><div class="chartcontrols"><select id="chartSymbol" aria-label="Select market"><option value="NASDAQ:NDX">Nasdaq 100</option><option value="BINANCE:BTCUSDT">Bitcoin</option><option value="BINANCE:ETHUSDT">Ethereum</option><option value="BINANCE:LINKUSDT">Chainlink</option><option value="BINANCE:SOLUSDT">Solana</option><option value="OANDA:XAUUSD">Gold / USD</option><option value="OANDA:XAGUSD">Silver / USD</option><option value="FX:EURUSD">EUR / USD</option><option value="TVC:DJI">Dow Jones</option><option value="SP:SPX">S&amp;P 500</option><option value="NYMEX:CL1!">Crude Oil</option></select></div></div><div class="chartwrap"><div id="tradingview_chart"></div></div><div class="chartlegend"><span>Powered by TradingView · Market data may be delayed</span><span>Interactive chart</span></div></section>
+  <section class="card"><div class="cardhead"><h2>Live market chart</h2><div class="chartcontrols"><select id="chartSymbol" aria-label="Select market"><option value="NASDAQ:NDX">Nasdaq 100</option><option value="BINANCE:BTCUSDT">Bitcoin</option><option value="BINANCE:ETHUSDT">Ethereum</option><option value="BINANCE:LINKUSDT">Chainlink</option><option value="BINANCE:SOLUSDT">Solana</option><option value="OANDA:XAUUSD">Gold / USD</option><option value="OANDA:XAGUSD">Silver / USD</option><option value="FX:EURUSD">EUR / USD</option><option value="TVC:DJI">Dow Jones</option><option value="SP:SPX">S&amp;P 500</option><option value="NYMEX:CL1!">Crude Oil</option></select></div></div>
+<div class="drawing-toolbar" aria-label="Drawing tools">
+ <select id="drawTool" aria-label="Drawing tool">
+  <option value="cursor">↖ Cursor / Select</option>
+  <optgroup label="Lines"><option value="trend">Trend Line</option><option value="ray">Ray</option><option value="extended">Extended Line</option><option value="horizontal">Horizontal Line</option><option value="vertical">Vertical Line</option><option value="cross">Cross Line</option><option value="arrow">Arrow</option><option value="info">Info Line</option><option value="trendangle">Trend Angle</option><option value="horizontalray">Horizontal Ray</option></optgroup>
+  <optgroup label="Channels"><option value="parallel">Parallel Channel</option><option value="regression">Regression Channel</option><option value="flatbottom">Disjoint Channel</option></optgroup>
+  <optgroup label="Shapes"><option value="rectangle">Rectangle</option><option value="rotatedrect">Rotated Rectangle</option><option value="ellipse">Ellipse</option><option value="triangle">Triangle</option><option value="polyline">Polyline</option><option value="brush">Brush</option><option value="highlighter">Highlighter</option></optgroup>
+  <optgroup label="Fibonacci"><option value="fib">Fib Retracement</option><option value="fibext">Fib Extension</option><option value="fibfan">Fib Fan</option><option value="fibarc">Fib Arc</option><option value="fibtime">Fib Time Zones</option></optgroup>
+  <optgroup label="Gann & Geometry"><option value="gannfan">Gann Fan</option><option value="gannbox">Gann Box</option><option value="pitchfork">Pitchfork</option><option value="xabcd">XABCD Pattern</option></optgroup>
+  <optgroup label="Text & Notes"><option value="text">Text</option><option value="callout">Callout</option><option value="priceLabel">Price Label</option></optgroup>
+  <optgroup label="Measurement"><option value="measure">Measure</option><option value="dateRange">Date Range</option><option value="priceRange">Price Range</option><option value="long">Long Position</option><option value="short">Short Position</option></optgroup>
+ </select>
+ <input id="drawColor" type="color" value="#f0c66b" title="Drawing color" aria-label="Drawing color">
+ <select id="drawWidth" aria-label="Line width"><option value="1">1 px</option><option value="2" selected>2 px</option><option value="3">3 px</option><option value="4">4 px</option></select>
+ <button type="button" id="drawUndo" title="Undo last drawing">↶ Undo</button>
+ <button type="button" id="drawClear" title="Clear drawings">Clear all</button>
+ <span class="draw-hint" id="drawHint">Choose a tool, then draw on the chart</span>
+</div><div class="chartwrap"><div id="tradingview_chart"></div><svg id="drawingLayer" class="drawing-layer" aria-label="Drawing layer"></svg></div><div class="chartlegend"><span>Powered by TradingView · Market data may be delayed</span><span>Interactive chart</span></div></section>
   <section class="card"><div class="cardhead"><h2>Watchlist</h2><span class="tiny muted">11 instruments</span></div><div class="marketlist">
    <div class="market"><div><div class="mname">Bitcoin</div><div class="msym">BTCUSDT · Crypto</div></div><div class="price">$—</div><div class="change muted">Live data soon</div></div>
    <div class="market"><div><div class="mname">Ethereum</div><div class="msym">ETHUSDT · Crypto</div></div><div class="price">$—</div><div class="change muted">Live data soon</div></div>
@@ -142,5 +170,75 @@ document.querySelectorAll('.post[data-post-id]').forEach(post=>{
   });
   renderPost(id);
 });
+
+// Tradivo drawing tools: local SVG overlay, saved in this browser.
+(()=>{
+ const svg=document.getElementById('drawingLayer'), toolSelect=document.getElementById('drawTool');
+ if(!svg||!toolSelect)return;
+ const color=document.getElementById('drawColor'), width=document.getElementById('drawWidth');
+ const hint=document.getElementById('drawHint'), undo=document.getElementById('drawUndo'), clear=document.getElementById('drawClear');
+ const KEY='tradivo-drawings-v1'; let shapes=[],start=null,current=null,preview=null,points=[];
+ const ns='http://www.w3.org/2000/svg';
+ function el(tag,attrs={}){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));return n;}
+ function dims(){const b=svg.getBoundingClientRect();return {w:b.width,h:b.height};}
+ function xy(e){const b=svg.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top};}
+ function base(){return {'class':'drawing',fill:'none',stroke:color.value,'stroke-width':width.value,'stroke-linecap':'round','stroke-linejoin':'round'};}
+ function line(x1,y1,x2,y2,extra={}){return el('line',{...base(),x1,y1,x2,y2,...extra});}
+ function addText(x,y,value){const t=el('text',{x,y,fill:color.value,'font-size':'14','font-family':'Arial, sans-serif','class':'drawing'});t.textContent=value;return t;}
+ function drawFib(x1,y1,x2,y2,fan=false){
+  const g=el('g');const levels=[0,.236,.382,.5,.618,.786,1],labels=['0','0.236','0.382','0.5','0.618','0.786','1'];
+  levels.forEach((v,i)=>{const y=y1+(y2-y1)*v;g.append(line(x1,y,x2,y,{'stroke-opacity':'.9'}));const t=addText(Math.min(x1,x2)+5,y-4,labels[i]);t.setAttribute('font-size','10');g.append(t);if(fan)g.append(line(x1,y1,x2,y));});
+  g.append(line(x1,y1,x2,y2,{'stroke-dasharray':'4 4'}));return g;
+ }
+ function build(type,a,b,extra={}){
+  const x1=a.x,y1=a.y,x2=b.x,y2=b.y,dx=x2-x1,dy=y2-y1;
+  if(type==='horizontal')return line(0,y1,dims().w,y1);
+  if(type==='horizontalray')return line(x1,y1,dims().w,y1);
+  if(type==='vertical')return line(x1,0,x1,dims().h);
+  if(type==='cross'){const g=el('g');g.append(line(0,y1,dims().w,y1));g.append(line(x1,0,x1,dims().h));return g;}
+  if(['trend','ray','extended','arrow','info','trendangle'].includes(type)){
+   let X1=x1,Y1=y1,X2=x2,Y2=y2;
+   if(type==='ray'||type==='extended'){const k=type==='ray'?Math.max(dims().w/Math.max(1,Math.abs(dx)),dims().h/Math.max(1,Math.abs(dy))):Math.max(dims().w,dims().h)*2/Math.max(1,Math.hypot(dx,dy));X2=x1+dx*k;Y2=y1+dy*k;if(type==='extended'){X1=x1-dx*k;Y1=y1-dy*k;}}
+   const attrs=type==='arrow'?{'marker-end':'url(#drawArrow)'}:{};const g=el('g');g.append(line(X1,Y1,X2,Y2,attrs));
+   if(type==='info'){g.append(line(X1,Y1,X2,Y2,{'stroke-dasharray':'5 4'}));g.append(addText(x2+7,y2-8,Math.round(Math.hypot(dx,dy))+' px'));}
+   if(type==='trendangle'){g.append(addText(x2+7,y2-8,(Math.atan2(-dy,dx)*180/Math.PI).toFixed(1)+'°'));}
+   return g;
+  }
+  if(['rectangle','dateRange','priceRange','measure','long','short','rotatedrect'].includes(type)){
+   const g=el('g'),left=Math.min(x1,x2),top=Math.min(y1,y2),w=Math.abs(dx),h=Math.abs(dy);
+   if(type==='rotatedrect'){const cx=(x1+x2)/2,cy=(y1+y2)/2;g.append(el('polygon',{...base(),points:`${cx},${y1} ${x2},${cy} ${cx},${y2} ${x1},${cy}`}));}
+   else {
+    let fill='none';if(type==='long'||type==='short')fill='rgba(50,212,154,.12)';
+    g.append(el('rect',{...base(),x:left,y:top,width:Math.max(w,2),height:Math.max(h,2),fill}));
+    if(type==='long'||type==='short'){const mid=top+h*.55;g.append(el('rect',{...base(),x:left,y:type==='long'?top:mid,width:Math.max(w,2),height:Math.max(2,h*.45),fill:type==='long'?'rgba(50,212,154,.18)':'rgba(255,107,122,.18)',stroke:type==='long'?'#32d49a':'#ff6b7a'}));g.append(line(left,mid,left+w,mid,{'stroke-dasharray':'4 3'}));g.append(addText(left+5,top+14,type==='long'?'LONG POSITION':'SHORT POSITION'));}
+    if(type==='measure'||type==='priceRange'||type==='dateRange'){g.append(line(x1,y1,x2,y2,{'stroke-dasharray':'4 3'}));g.append(addText(left+5,top-6,Math.round(w)+' px × '+Math.round(h)+' px'));}
+   }return g;
+  }
+  if(type==='ellipse')return el('ellipse',{...base(),cx:(x1+x2)/2,cy:(y1+y2)/2,rx:Math.max(1,Math.abs(dx)/2),ry:Math.max(1,Math.abs(dy)/2)});
+  if(type==='triangle')return el('polygon',{...base(),points:`${x1},${y2} ${(x1+x2)/2},${y1} ${x2},${y2}`});
+  if(type==='fib'||type==='fibext')return drawFib(x1,y1,x2,y2,false);
+  if(type==='fibfan'||type==='gannfan')return drawFib(x1,y1,x2,y2,true);
+  if(type==='fibtime'){const g=el('g');[1,2,3,5,8,13].forEach(n=>g.append(line(x1+dx*(n/13),0,x1+dx*(n/13),dims().h,{'stroke-dasharray':'3 4'})));return g;}
+  if(type==='gannbox'||type==='parallel'||type==='regression'||type==='flatbottom'||type==='pitchfork'||type==='xabcd'){
+   const g=el('g');g.append(el('rect',{...base(),x:Math.min(x1,x2),y:Math.min(y1,y2),width:Math.max(2,Math.abs(dx)),height:Math.max(2,Math.abs(dy)),'stroke-dasharray':type==='gannbox'?'5 3':'none'}));g.append(line(x1,y1,x2,y2));g.append(line(x1,y2,x2,y1));if(type==='pitchfork'){g.append(line(x1,y1,(x1+x2)/2,y2));g.append(line(x2,y1,(x1+x2)/2,y2));}return g;
+  }
+  if(type==='callout'||type==='priceLabel'){const g=el('g');g.append(el('rect',{...base(),x:x2,y:y2-23,width:Math.max(75,extra.text.length*7+18),height:25,rx:5,fill:'#17233b'}));g.append(addText(x2+8,y2-6,extra.text));if(type==='callout')g.append(line(x1,y1,x2,y2));return g;}
+  if(type==='polyline'||type==='brush'||type==='highlighter'){return el('polyline',{...base(),points:points.map(p=>p.x+','+p.y).join(' '),fill:'none','stroke-width':type==='highlighter'?Math.max(8,Number(width.value)*5):width.value,'stroke-opacity':type==='highlighter'?'.28':'1'});}
+  return line(x1,y1,x2,y2);
+ }
+ function persist(){try{localStorage.setItem(KEY,JSON.stringify(shapes.map(n=>n.outerHTML)));}catch(e){hint.textContent='Could not save drawings in this browser';}}
+ function restore(){try{shapes=(JSON.parse(localStorage.getItem(KEY)||'[]')).map(s=>{const t=document.createElementNS(ns,'g');t.innerHTML=s;return t.firstElementChild;}).filter(Boolean);shapes.forEach(n=>svg.append(n));}catch(e){shapes=[];}}
+ function finish(node){if(!node)return;svg.append(node);shapes.push(node);persist();}
+ function active(){const on=toolSelect.value!=='cursor';svg.classList.toggle('active',on);hint.textContent=on?'Tap or drag on chart to draw · drawings save in this browser':'Select a tool to start drawing';}
+ toolSelect.addEventListener('change',active);
+ svg.addEventListener('pointerdown',e=>{if(toolSelect.value==='cursor')return;e.preventDefault();svg.setPointerCapture(e.pointerId);start=xy(e);current=start;points=[start];const type=toolSelect.value;if(type==='text'||type==='callout'||type==='priceLabel'){const value=prompt('Enter text for your drawing:');if(value){const n=addText(start.x,start.y,value);if(type!=='text'){const g=el('g');g.append(el('rect',{...base(),x:start.x,y:start.y-22,width:Math.max(75,value.length*7+16),height:26,rx:5,fill:'#17233b'}));g.append(addText(start.x+7,start.y-5,value));finish(g);}else finish(n);}return;}preview=el('g');svg.append(preview);});
+ svg.addEventListener('pointermove',e=>{if(!start)return;current=xy(e);if(['brush','highlighter','polyline'].includes(toolSelect.value))points.push(current);if(preview){preview.replaceChildren();preview.append(build(toolSelect.value,start,current));}});
+ svg.addEventListener('pointerup',e=>{if(!start)return;const end=xy(e);if(preview){preview.remove();preview=null;}let node;if(['brush','highlighter','polyline'].includes(toolSelect.value))node=build(toolSelect.value,start,end);else node=build(toolSelect.value,start,end);finish(node);start=null;current=null;points=[];});
+ undo.addEventListener('click',()=>{const n=shapes.pop();if(n)n.remove();persist();});
+ clear.addEventListener('click',()=>{if(!confirm('Remove all drawings from this chart on this browser?'))return;shapes.forEach(n=>n.remove());shapes=[];persist();});
+ window.addEventListener('resize',()=>{});
+ restore();active();
+})();
+
 </script>
 </body></html>
