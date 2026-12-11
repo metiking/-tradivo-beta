@@ -307,8 +307,80 @@ body{background:radial-gradient(ellipse at 50% -25%,rgba(27,91,145,.24),transpar
  #page-profile .profile-metric strong{font-size:17px}
 }
 
+
+/* Minimal full-screen chart workspace */
+#page-chart{height:calc(100dvh - 116px);min-height:420px;padding:0!important;background:#080e1a}
+#page-chart>.chart-only-shell{height:100%;width:100%;display:flex;flex-direction:column;background:#080e1a;border:0;border-radius:0;overflow:hidden}
+.chart-only-topbar{min-height:64px;display:flex;align-items:center;gap:10px;padding:9px 14px;background:#0d1728;border-bottom:1px solid #263650;direction:rtl;flex-shrink:0}
+.chart-symbol-picker{position:relative;width:min(310px,36vw);min-width:175px}
+.chart-symbol-picker>label{display:block;color:#9eacc4;font-size:10px;margin:0 3px 4px}
+.chart-symbol-picker>input{width:100%;height:36px;box-sizing:border-box;background:#111f34;color:#edf3ff;border:1px solid #344966;border-radius:7px;padding:0 11px;font:12px inherit;outline:none}
+.chart-symbol-picker>input:focus{border-color:#39c6c8}
+.chart-symbol-popover{display:none;position:absolute;z-index:60;top:calc(100% + 7px);right:0;width:min(360px,88vw);padding:8px;background:#101d31;border:1px solid #344966;border-radius:10px;box-shadow:0 16px 40px #0009}
+.chart-symbol-picker:focus-within .chart-symbol-popover{display:block}
+.chart-symbol-popover-head{display:flex;justify-content:space-between;color:#9eacc4;font-size:10px;padding:5px 6px 9px}
+#chartSymbolResults{display:grid;gap:3px;max-height:55vh;overflow:auto}
+#chartSymbolResults .symbol-result{width:100%;border:1px solid transparent;border-radius:6px;padding:9px;background:transparent;color:#eaf0ff;display:flex;justify-content:space-between;text-align:right}
+#chartSymbolResults .symbol-result.active,#chartSymbolResults .symbol-result:hover{background:#1b3150;border-color:#385477}
+#chartSymbolResults .symbol-result span{display:grid;gap:3px}
+#chartSymbolResults .symbol-result small{color:#8e9eb8;font-size:10px}
+#chartSymbolResults .symbol-result strong{color:#9eacc4;font-size:10px}
+#chartInterval{height:36px;min-width:72px;background:#111f34;color:#edf3ff;border:1px solid #344966;border-radius:7px;padding:0 9px}
+.chart-current-quote{display:flex;flex-direction:column;gap:1px;min-width:0;margin-inline:auto 8px;direction:ltr;text-align:left}
+.chart-current-quote small{font-size:10px;color:#93a4bf}
+.chart-current-quote strong{font-size:17px;color:#f1f5ff;line-height:1.2}
+.chart-current-quote span{font-size:9px;color:#7e91ae}
+.chart-tools-toggle,.chart-fit-button{height:36px;border:1px solid #344966;border-radius:7px;background:#13243b;color:#eaf0ff;padding:0 12px;font-size:11px;white-space:nowrap}
+.chart-tools-toggle[aria-expanded=true]{border-color:#31bdc4;color:#55d5d7;background:#12313b}
+.chart-tools-toggle span{margin-right:5px}
+.chart-fit-button{direction:ltr;min-width:52px}
+.chart-tools-drawer{padding:9px 14px;background:#0c182a;border-bottom:1px solid #263650;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chart-tools-drawer[hidden]{display:none}
+.chart-tools-drawer .drawing-toolbar{display:flex;align-items:center;gap:7px;margin:0;min-width:0;flex-wrap:wrap}
+.chart-tools-drawer .drawing-toolbar select,.chart-tools-drawer .drawing-toolbar button{height:32px;background:#13243b;color:#eaf0ff;border:1px solid #344966;border-radius:6px;padding:0 8px;font-size:10px}
+.chart-tools-drawer .drawing-toolbar select:first-child{min-width:185px}
+.chart-tools-drawer .drawing-toolbar input[type=color]{width:31px;height:30px;border:0;background:transparent;padding:0}
+.chart-tools-drawer .draw-hint{font-size:10px;color:#8294b0}
+.chart-tools-drawer .chart-indicators{display:flex;gap:5px}
+.chart-tools-drawer .indicator-toggle{height:30px;border:1px solid #344966;border-radius:6px;background:#13243b;color:#aab8cf;padding:0 9px;font-size:10px}
+.chart-tools-drawer .indicator-toggle.active{color:#55d5d7;border-color:#268b98}
+.chart-only-canvas{display:flex;flex-direction:column;flex:1;min-height:0;padding:0 8px 7px}
+#page-chart .chartwrap{flex:1;min-height:0;height:auto;border:0;border-radius:0;background:#080e1a}
+#page-chart .chartwrap #tradivo_chart{height:100%;width:100%}
+#page-chart .chartlegend{height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 5px;color:#71839e;font-size:9px;flex-shrink:0}
+.chart-hidden-symbol{display:none!important}
+@media(max-width:700px){
+ #page-chart{height:calc(100dvh - 112px);min-height:400px}
+ .chart-only-topbar{gap:6px;padding:7px;min-height:58px;flex-wrap:wrap}
+ .chart-symbol-picker{width:calc(100% - 150px);min-width:0;flex:1}
+ .chart-symbol-picker>input{height:34px;font-size:11px}
+ #chartInterval{height:34px;min-width:62px;padding:0 5px}
+ .chart-current-quote{order:3;flex:1;margin:0;min-width:90px}
+ .chart-current-quote strong{font-size:15px}
+ .chart-tools-toggle{order:4;flex:1;height:33px;padding:0 7px}
+ .chart-fit-button{order:5;height:33px}
+ .chart-tools-drawer{padding:8px;gap:8px}
+ .chart-tools-drawer .drawing-toolbar{width:100%}
+ .chart-tools-drawer .drawing-toolbar select:first-child{min-width:0;flex:1}
+ .chart-tools-drawer .draw-hint{width:100%}
+ .chart-only-canvas{padding:0 2px 4px}
+}
+
 </style>
-<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js';"></script>
+<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js';">
+const chartToolsToggle=document.getElementById('chartToolsToggle');
+const chartToolsDrawer=document.getElementById('chartToolsDrawer');
+chartToolsToggle?.addEventListener('click',()=>{
+ const open=chartToolsToggle.getAttribute('aria-expanded')!=='true';
+ chartToolsToggle.setAttribute('aria-expanded',String(open));
+ chartToolsDrawer.hidden=!open;
+});
+document.addEventListener('click',e=>{
+ const picker=document.querySelector('.chart-symbol-picker');
+ if(picker&&!picker.contains(e.target)) picker.querySelector('input')?.blur();
+});
+
+</script>
 </head>
 <body>
 <div class="app">
@@ -319,50 +391,58 @@ body{background:radial-gradient(ellipse at 50% -25%,rgba(27,91,145,.24),transpar
 <div class="layout single-layout">
 
 <main class="app-main">
- <section class="app-page active" id="page-chart"><section class="card"><div class="cardhead"><h2>Chart</h2><div class="chartcontrols"><select id="chartInterval" aria-label="Timeframe"><option value="1m">1m</option><option value="5m">5m</option><option value="15m" selected>15m</option><option value="1h">1H</option><option value="4h">4H</option><option value="1d">1D</option></select><select id="chartSymbol" aria-label="Select market"><option value="BINANCE:BTCUSDT" selected>Bitcoin</option><option value="NASDAQ:NDX">Nasdaq 100</option><option value="BINANCE:ETHUSDT">Ethereum</option><option value="BINANCE:LINKUSDT">Chainlink</option><option value="BINANCE:SOLUSDT">Solana</option><option value="OANDA:XAUUSD">Gold / USD</option><option value="OANDA:XAGUSD">Silver / USD</option><option value="FX:EURUSD">EUR / USD</option><option value="TVC:DJI">Dow Jones</option><option value="SP:SPX">S&amp;P 500</option><option value="NYMEX:CL1!">Crude Oil</option></select></div></div>
-<div class="chart-quote-strip"><div><small id="chartInstrumentName">Bitcoin · BTCUSDT</small><strong id="chartLastPrice">—</strong><span id="chartPriceChange">Live market data</span></div><div class="chart-indicators"><button type="button" class="indicator-toggle active" id="toggleVolume">Volume</button><button type="button" class="indicator-toggle" id="toggleSma20">SMA 20</button><button type="button" class="indicator-toggle" id="toggleSma50">SMA 50</button><button type="button" class="indicator-toggle" id="fitChart">Fit</button></div></div><div class="drawing-toolbar" aria-label="Drawing tools">
- <select id="drawTool" aria-label="Drawing tool">
-  <option value="cursor">↖ Cursor / Select</option>
-  <optgroup label="Lines"><option value="trend">Trend Line</option><option value="ray">Ray</option><option value="extended">Extended Line</option><option value="horizontal">Horizontal Line</option><option value="vertical">Vertical Line</option><option value="cross">Cross Line</option><option value="arrow">Arrow</option><option value="info">Info Line</option><option value="trendangle">Trend Angle</option><option value="horizontalray">Horizontal Ray</option></optgroup>
-  <optgroup label="Channels"><option value="parallel">Parallel Channel</option><option value="regression">Regression Channel</option><option value="flatbottom">Disjoint Channel</option></optgroup>
-  <optgroup label="Shapes"><option value="rectangle">Rectangle</option><option value="rotatedrect">Rotated Rectangle</option><option value="ellipse">Ellipse</option><option value="triangle">Triangle</option><option value="polyline">Polyline</option><option value="brush">Brush</option><option value="highlighter">Highlighter</option></optgroup>
-  <optgroup label="Fibonacci"><option value="fib">Fib Retracement</option><option value="fibext">Fib Extension</option><option value="fibfan">Fib Fan</option><option value="fibarc">Fib Arc</option><option value="fibtime">Fib Time Zones</option></optgroup>
-  <optgroup label="Gann & Geometry"><option value="gannfan">Gann Fan</option><option value="gannbox">Gann Box</option><option value="pitchfork">Pitchfork</option><option value="xabcd">XABCD Pattern</option></optgroup>
-  <optgroup label="Text & Notes"><option value="text">Text</option><option value="callout">Callout</option><option value="priceLabel">Price Label</option></optgroup>
-  <optgroup label="Measurement"><option value="measure">Measure</option><option value="dateRange">Date Range</option><option value="priceRange">Price Range</option><option value="long">Long Position</option><option value="short">Short Position</option></optgroup>
- </select>
- <input id="drawColor" type="color" value="#f0c66b" title="Drawing color" aria-label="Drawing color">
- <select id="drawWidth" aria-label="Line width"><option value="1">1 px</option><option value="2" selected>2 px</option><option value="3">3 px</option><option value="4">4 px</option></select>
- <button type="button" id="drawUndo" title="Undo last drawing">↶ Undo</button>
- <button type="button" id="drawClear" title="Clear drawings">Clear all</button>
- <span class="draw-hint" id="drawHint">Choose a tool, then draw on the chart</span>
-</div><div class="chart-workspace"><div class="chart-main-area"><div class="chartwrap"><div id="tradivo_chart"></div><svg id="drawingLayer" class="drawing-layer" aria-label="Drawing layer"></svg></div><div class="chartlegend"><span>Tradivo · Live market chart</span><span id="chartStatus">Loading chart engine…</span></div></div><aside class="chart-watchlist watch-panel">
- <div class="watchlist-head"><strong>Market panel</strong><span>TRADIVO</span></div>
- <div class="watch-panel-tabs" role="tablist" aria-label="Market tools">
-  <button type="button" class="watch-panel-tab active" data-panel="watch">Watchlist</button>
-  <button type="button" class="watch-panel-tab" data-panel="alerts">Price alerts</button>
- </div>
- <div class="watch-panel-content" id="watchPanel">
-  <label class="symbol-search-label" for="chartSymbolSearch">جست‌وجوی نماد</label>
-  <input id="chartSymbolSearch" class="symbol-search-input" type="search" placeholder="نام بازار یا نماد؛ مثل BTC, Gold, EURUSD" autocomplete="off">
-  <div class="watch-panel-label"><span id="symbolResultHeading">MARKETS</span><span id="symbolResultCount">11 symbols</span></div>
-  <div id="chartSymbolResults" class="symbol-results" role="listbox" aria-label="Market symbols"></div>
-  <div class="watchlist-note">برای تغییر نمودار، نماد دلخواه را جست‌وجو و انتخاب کن. دادهٔ زنده فقط برای بازارهایی نمایش داده می‌شود که منبع معتبرشان متصل است.</div>
- </div>
- <div class="watch-panel-content" id="alertsPanel" hidden>
-  <div class="watch-panel-label"><span>CREATE ALERT</span><span>LOCAL</span></div>
-  <form id="priceAlertForm" class="price-alert-form">
-   <label for="alertSymbol">Market</label>
-   <select id="alertSymbol"><option value="BTCUSDT">BTC / USDT</option><option value="ETHUSDT">ETH / USDT</option><option value="LINKUSDT">LINK / USDT</option><option value="SOLUSDT">SOL / USDT</option></select>
-   <div class="alert-condition-row"><select id="alertCondition" aria-label="Alert condition"><option value="above">Crosses above</option><option value="below">Crosses below</option></select><input id="alertPrice" type="number" min="0" step="any" placeholder="Target price" required></div>
-   <button class="alert-create" type="submit">＋ Create price alert</button>
-   <p id="alertFeedback" class="alert-feedback">Alerts are checked while this page is open and live data is connected.</p>
-  </form>
-  <div class="watch-panel-label alert-list-label"><span>YOUR ALERTS</span><span id="alertCount">0</span></div>
-  <div id="priceAlertList" class="price-alert-list"><div class="alerts-empty">No price alerts yet.</div></div>
- </div>
-</aside></div></section></section>
- <section class="app-page" id="page-community">
+ <section class="app-page active" id="page-chart">
+ <section class="chart-only-shell">
+  <header class="chart-only-topbar">
+   <div class="chart-symbol-picker">
+    <label for="chartSymbolSearch">بازار</label>
+    <input id="chartSymbolSearch" type="search" placeholder="جست‌وجوی نماد؛ BTC، Gold، EURUSD" autocomplete="off">
+    <div class="chart-symbol-popover">
+     <div class="chart-symbol-popover-head"><span>انتخاب بازار</span><span id="symbolResultCount">11 نماد</span></div>
+     <div id="chartSymbolResults" role="listbox" aria-label="نمادهای بازار"></div>
+    </div>
+   </div>
+   <select id="chartInterval" aria-label="بازه زمانی">
+    <option value="1m">1m</option><option value="5m">5m</option><option value="15m" selected>15m</option><option value="1h">1H</option><option value="4h">4H</option><option value="1d">1D</option>
+   </select>
+   <div class="chart-current-quote"><small id="chartInstrumentName">Bitcoin · BTCUSDT</small><strong id="chartLastPrice">—</strong><span id="chartPriceChange">داده بازار</span></div>
+   <button type="button" class="chart-tools-toggle" id="chartToolsToggle" aria-expanded="false" aria-controls="chartToolsDrawer">ابزارهای نمودار <span>⌄</span></button>
+   <button type="button" class="chart-fit-button" id="fitChart" title="نمایش کل نمودار">Fit</button>
+  </header>
+  <div class="chart-tools-drawer" id="chartToolsDrawer" hidden>
+   <div class="drawing-toolbar" aria-label="ابزارهای رسم">
+    <select id="drawTool" aria-label="ابزار رسم">
+     <option value="cursor">↖ Cursor / Select</option>
+     <optgroup label="Lines"><option value="trend">Trend Line</option><option value="ray">Ray</option><option value="extended">Extended Line</option><option value="horizontal">Horizontal Line</option><option value="vertical">Vertical Line</option><option value="cross">Cross Line</option><option value="arrow">Arrow</option><option value="info">Info Line</option><option value="trendangle">Trend Angle</option><option value="horizontalray">Horizontal Ray</option></optgroup>
+     <optgroup label="Channels"><option value="parallel">Parallel Channel</option><option value="regression">Regression Channel</option><option value="flatbottom">Disjoint Channel</option></optgroup>
+     <optgroup label="Shapes"><option value="rectangle">Rectangle</option><option value="rotatedrect">Rotated Rectangle</option><option value="ellipse">Ellipse</option><option value="triangle">Triangle</option><option value="polyline">Polyline</option><option value="brush">Brush</option><option value="highlighter">Highlighter</option></optgroup>
+     <optgroup label="Fibonacci"><option value="fib">Fib Retracement</option><option value="fibext">Fib Extension</option><option value="fibfan">Fib Fan</option><option value="fibarc">Fib Arc</option><option value="fibtime">Fib Time Zones</option></optgroup>
+     <optgroup label="Gann & Geometry"><option value="gannfan">Gann Fan</option><option value="gannbox">Gann Box</option><option value="pitchfork">Pitchfork</option><option value="xabcd">XABCD Pattern</option></optgroup>
+     <optgroup label="Text & Notes"><option value="text">Text</option><option value="callout">Callout</option><option value="priceLabel">Price Label</option></optgroup>
+     <optgroup label="Measurement"><option value="measure">Measure</option><option value="dateRange">Date Range</option><option value="priceRange">Price Range</option><option value="long">Long Position</option><option value="short">Short Position</option></optgroup>
+    </select>
+    <input id="drawColor" type="color" value="#f0c66b" title="Drawing color" aria-label="رنگ ابزار">
+    <select id="drawWidth" aria-label="ضخامت خط"><option value="1">1 px</option><option value="2" selected>2 px</option><option value="3">3 px</option><option value="4">4 px</option></select>
+    <button type="button" id="drawUndo" title="بازگشت رسم">↶ Undo</button>
+    <button type="button" id="drawClear" title="پاک‌کردن رسم‌ها">Clear</button>
+    <span class="draw-hint" id="drawHint">ابزار را انتخاب کن و روی نمودار رسم کن</span>
+   </div>
+   <div class="chart-indicators">
+    <button type="button" class="indicator-toggle active" id="toggleVolume">Volume</button>
+    <button type="button" class="indicator-toggle" id="toggleSma20">SMA 20</button>
+    <button type="button" class="indicator-toggle" id="toggleSma50">SMA 50</button>
+   </div>
+  </div>
+  <div class="chart-only-canvas">
+   <div class="chartwrap"><div id="tradivo_chart"></div><svg id="drawingLayer" class="drawing-layer" aria-label="لایه ابزارهای رسم"></svg></div>
+   <div class="chartlegend"><span>TRADIVO CHART</span><span id="chartStatus">در حال بارگذاری نمودار…</span></div>
+  </div>
+  <select id="chartSymbol" aria-label="نماد انتخاب‌شده" class="chart-hidden-symbol">
+   <option value="BINANCE:BTCUSDT" selected>Bitcoin</option><option value="NASDAQ:NDX">Nasdaq 100</option><option value="BINANCE:ETHUSDT">Ethereum</option><option value="BINANCE:LINKUSDT">Chainlink</option><option value="BINANCE:SOLUSDT">Solana</option><option value="OANDA:XAUUSD">Gold / USD</option><option value="OANDA:XAGUSD">Silver / USD</option><option value="FX:EURUSD">EUR / USD</option><option value="TVC:DJI">Dow Jones</option><option value="SP:SPX">S&amp;P 500</option><option value="NYMEX:CL1!">Crude Oil</option>
+  </select>
+ </section>
+</section>
+<section class="app-page" id="page-community">
  <div class="community-head"><div><div class="eyebrow">شبکه تریدوو</div><h1>انجمن معامله‌گران</h1><p class="sub">ایده‌ها، ستاپ‌ها و گفتگوهای معامله‌گران</p></div><button class="btn primary" id="newPostBtn">＋ ایجاد پست</button></div>
  <div class="community-layout"><section class="card community-feed"><div class="cardhead"><h2>آخرین گفتگوها</h2><span class="tag">انجمن جدید</span></div>
   <div class="community-empty"><div class="community-empty-icon">◎</div><h3>هنوز پستی منتشر نشده</h3><p>هنوز اعضا پستی در انجمن منتشر نکرده‌اند.</p><span>اولین نفری باش که یک ستاپ یا تحلیل بازار را به اشتراک می‌گذارد.</span></div>
