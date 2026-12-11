@@ -302,7 +302,7 @@ function connectMarketStream(){
 }
 function connectCoinbaseBackup(){
  try{const ws=new WebSocket('wss://advanced-trade-ws.coinbase.com');
- ws.onopen=()=>ws.send(JSON.stringify({type:'subscribe',product_ids:['BTC-USD','ETH-USD','LINK-USD','SOL-USD'],channel:'ticker'}));
+ ws.onopen=()=>{ws.send(JSON.stringify({type:'subscribe',product_ids:['BTC-USD','ETH-USD','LINK-USD','SOL-USD'],channel:'ticker'}));ws.send(JSON.stringify({type:'subscribe',channel:'heartbeats'}));};
  ws.onmessage=e=>{try{const m=JSON.parse(e.data);(m.events||[]).forEach(ev=>(ev.tickers||[]).forEach(t=>{const sym=t.product_id?.replace('-USD','USDT');if(['BTCUSDT','ETHUSDT','LINKUSDT','SOLUSDT'].includes(sym))useBackupQuote(sym,t.price,t.price_percent_chg_24_h,'Coinbase Spot');}));}catch(err){}};
  }catch(e){}
 }
