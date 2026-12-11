@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>Tradivo — Trading workspace</title>
+<style>
+:root{--bg:#0b1020;--panel:#111a2e;--panel2:#0e1729;--line:#22304a;--text:#edf3ff;--muted:#91a0ba;--green:#32d49a;--red:#ff6b7a;--blue:#7297ff;--gold:#e8bd67}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#1b2b50 0,transparent 42%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}.app{max-width:1440px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:-.7px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#7197ff,#7c5cff);display:grid;place-items:center;font-weight:900;color:white}.brand span{color:#8daaff}.topright{display:flex;align-items:center;gap:12px;color:var(--muted)}.pill{border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:#111a2e}.avatar{width:32px;height:32px;border-radius:50%;background:#293c65;display:grid;place-items:center;color:#c9d8ff;font-weight:700}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px}.side,.card{background:linear-gradient(180deg,rgba(18,28,49,.96),rgba(14,22,39,.96));border:1px solid var(--line);border-radius:16px}.side{padding:16px;height:max-content;position:sticky;top:16px}.navlabel{font-size:10px;letter-spacing:1.5px;color:#71819d;margin:15px 10px 8px}.nav{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:var(--muted);margin:3px 0}.nav.active,.nav:hover{background:#1b2a49;color:white}.nav .ico{width:18px;text-align:center}.sidefoot{border-top:1px solid var(--line);margin-top:20px;padding:14px 8px 0;color:var(--muted);font-size:12px}
+main{min-width:0}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:18px}.eyebrow{color:var(--blue);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.heading h1{font-size:27px;margin:4px 0 0;letter-spacing:-.8px}.sub{color:var(--muted);margin-top:4px}.actions{display:flex;gap:9px}.btn{border:1px solid var(--line);background:#17233b;border-radius:10px;padding:9px 13px}.btn.primary{background:#6688ff;border-color:#6688ff;color:white;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:16px}.card{padding:16px;min-width:0}.statname{color:var(--muted);font-size:12px}.statvalue{font-size:24px;font-weight:750;margin:7px 0 3px;letter-spacing:-.5px}.positive{color:var(--green)}.negative{color:var(--red)}.tiny{font-size:11px;color:var(--muted)}
+.mainrow{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.9fr);gap:16px;margin-bottom:16px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.cardhead h2{font-size:15px;margin:0}.muted{color:var(--muted)}.chartwrap{height:235px;position:relative;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 46px,rgba(110,135,180,.12) 47px,transparent 48px)}.chartwrap svg{width:100%;height:100%;overflow:visible}.chartlegend{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;padding-top:8px}.marketlist{display:grid;gap:0}.market{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(34,48,74,.7)}.market:last-child{border:0}.mname{font-weight:650}.msym{font-size:11px;color:var(--muted)}.price{text-align:right;font-variant-numeric:tabular-nums}.change{font-size:11px;text-align:right}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px}
+.bottomrow{display:grid;grid-template-columns:1fr 1fr;gap:16px}.post{padding:12px 0;border-bottom:1px solid rgba(34,48,74,.7)}.post:last-child{border:0;padding-bottom:0}.posttop{display:flex;align-items:center;gap:9px}.posttop strong{font-size:12px}.posttop span{font-size:11px;color:var(--muted)}.post p{margin:8px 0;color:#d4def0}.tag{display:inline-block;border:1px solid #30466d;color:#a9c0ff;border-radius:6px;padding:2px 7px;font-size:10px}.journalrow{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(34,48,74,.7)}.journalrow:last-child{border:0}.journalrow strong{font-size:12px}.journalrow small{display:block;color:var(--muted);font-size:11px}.notice{margin:16px 0 0;border:1px solid #66532c;background:rgba(112,82,28,.16);color:#e9d39f;border-radius:12px;padding:11px 14px;font-size:12px}
+footer{padding:24px 0 8px;text-align:center;color:#64738d;font-size:11px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;display:flex;overflow:auto;gap:4px;padding:8px}.navlabel,.sidefoot{display:none}.nav{white-space:nowrap;margin:0}.mainrow{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.app{padding:14px}.top{align-items:flex-start}.topright .pill{display:none}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:23px}.stats{gap:9px}.statvalue{font-size:20px}.bottomrow{grid-template-columns:1fr}.actions{width:100%}.actions .btn{flex:1}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">T</div>tradivo<span>.</span></div>
+ <div class="topright"><div class="pill">● Markets open</div><div class="pill">Demo workspace</div><div class="avatar">M</div></div>
+</header>
+<div class="layout">
+<aside class="side">
+ <div class="navlabel">WORKSPACE</div>
+ <div class="nav active"><span class="ico">▦</span> Overview</div>
+ <div class="nav"><span class="ico">◷</span> Markets</div>
+ <div class="nav"><span class="ico">☆</span> Watchlist</div>
+ <div class="nav"><span class="ico">▤</span> Trading journal</div>
+ <div class="nav"><span class="ico">⌁</span> Backtesting</div>
+ <div class="navlabel">COMMUNITY</div>
+ <div class="nav"><span class="ico">◎</span> Feed</div>
+ <div class="nav"><span class="ico">♧</span> Traders</div>
+ <div class="sidefoot">Tradivo Beta<br><span>Build your edge.</span></div>
+</aside>
+<main>
+ <div class="heading"><div><div class="eyebrow">Monday · Market overview</div><h1>Good to see you, trader.</h1><div class="sub">Your markets, ideas and trading activity in one place.</div></div><div class="actions"><button class="btn" id="watchBtn">☆ Watchlist</button><button class="btn primary" id="noteBtn">＋ New journal note</button></div></div>
+ <section class="stats">
+  <div class="card"><div class="statname">Watchlist markets</div><div class="statvalue">11</div><div class="tiny">Across 5 asset classes</div></div>
+  <div class="card"><div class="statname">Journal entries</div><div class="statvalue">08</div><div class="tiny">Keep tracking your process</div></div>
+  <div class="card"><div class="statname">Backtests completed</div><div class="statvalue">03</div><div class="tiny">Strategy research workspace</div></div>
+  <div class="card"><div class="statname">Community updates</div><div class="statvalue">12</div><div class="tiny positive">Your feed is ready</div></div>
+ </section>
+ <div class="mainrow">
+  <section class="card"><div class="cardhead"><h2>Market performance</h2><span class="pill tiny">Illustrative · 1D</span></div>
+   <div class="chartwrap"><svg viewBox="0 0 700 230" preserveAspectRatio="none" aria-label="Illustrative market line chart"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7197ff" stop-opacity=".3"/><stop offset="1" stop-color="#7197ff" stop-opacity="0"/></linearGradient></defs><path d="M0 180 C35 170 45 185 75 153 S120 165 145 133 S190 145 220 119 S260 130 290 100 S330 119 365 88 S405 110 440 72 S485 91 515 65 S560 80 590 48 S640 65 700 25 L700 230 L0 230Z" fill="url(#area)"/><path d="M0 180 C35 170 45 185 75 153 S120 165 145 133 S190 145 220 119 S260 130 290 100 S330 119 365 88 S405 110 440 72 S485 91 515 65 S560 80 590 48 S640 65 700 25" fill="none" stroke="#83a4ff" stroke-width="3" vector-effect="non-scaling-stroke"/></svg></div>
+   <div class="chartlegend"><span>09:00</span><span>11:00</span><span>13:00</span><span>15:00</span><span>17:00</span></div>
+  </section>
+  <section class="card"><div class="cardhead"><h2>Watchlist</h2><span class="tiny muted">11 instruments</span></div><div class="marketlist">
+   <div class="market"><div><div class="mname">Bitcoin</div><div class="msym">BTCUSDT · Crypto</div></div><div class="price">$—</div><div class="change muted">Live data soon</div></div>
+   <div class="market"><div><div class="mname">Ethereum</div><div class="msym">ETHUSDT · Crypto</div></div><div class="price">$—</div><div class="change muted">Live data soon</div></div>
+   <div class="market"><div><div class="mname">Nasdaq 100</div><div class="msym">NAS100 · Index</div></div><div class="price">—</div><div class="change muted">Live data soon</div></div>
+   <div class="market"><div><div class="mname">Gold</div><div class="msym">XAUUSD · Metals</div></div><div class="price">$—</div><div class="change muted">Live data soon</div></div>
+   <div class="market"><div><div class="mname">EUR / USD</div><div class="msym">EURUSD · FX</div></div><div class="price">—</div><div class="change muted">Live data soon</div></div>
+  </div></section>
+ </div>
+ <div class="bottomrow">
+  <section class="card"><div class="cardhead"><h2>Community feed</h2><span class="tag">Preview</span></div>
+   <div class="post"><div class="posttop"><div class="avatar">A</div><strong>Alex M.</strong><span>· 18 min ago</span></div><p>Waiting for confirmation before taking the setup. Patience is part of the strategy.</p><span class="tag">Trading mindset</span></div>
+   <div class="post"><div class="posttop"><div class="avatar">S</div><strong>Sara K.</strong><span>· 1 hr ago</span></div><p>Finished reviewing my weekly journal. Process first, results second.</p><span class="tag">Journal</span></div>
+  </section>
+  <section class="card"><div class="cardhead"><h2>Recent journal</h2><span class="tag">Private preview</span></div>
+   <div class="journalrow"><div><strong>Nasdaq · NY session</strong><small>Setup review · Waiting for entry</small></div><span class="tiny muted">Today</span></div>
+   <div class="journalrow"><div><strong>Gold · London session</strong><small>Market structure notes</small></div><span class="tiny muted">Yesterday</span></div>
+   <div class="journalrow"><div><strong>BTC · Weekly review</strong><small>Risk management · Reflection</small></div><span class="tiny muted">Jun 08</span></div>
+  </section>
+ </div>
+ <div class="notice">Prototype preview: market prices and activity are placeholders. No live market feed, accounts, publishing, or data storage is connected yet.</div>
+</main>
+</div>
+<footer>© 2026 Tradivo · Beta preview · Trade with a plan.</footer>
+</div>
+<script>
+document.getElementById('noteBtn').addEventListener('click',()=>alert('Journal feature is part of the next development step.'));
+document.getElementById('watchBtn').addEventListener('click',()=>document.querySelector('.marketlist').scrollIntoView({behavior:'smooth',block:'center'}));
+</script>
+</body></html>
