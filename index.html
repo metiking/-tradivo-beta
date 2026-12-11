@@ -69,6 +69,27 @@ body{background:#080e1a}
 #page-profile>.card{max-width:1050px;margin:0 auto}
 footer{padding:8px 0 4px}
 @media(max-width:700px){.top{height:50px;padding:0 13px}.app{padding-bottom:70px}#page-chart{height:calc(100dvh - 112px);min-height:500px}.app-page{padding:12px 10px 18px}.community-layout{grid-template-columns:1fr}.community-side{display:none}.community-head h1{font-size:22px}.explore-grid{grid-template-columns:1fr}#page-chart>section.card{padding:8px 7px}.chartcontrols select{max-width:118px}.drawing-toolbar select{max-width:42%}.draw-hint{width:100%}}
+
+.chart-empty{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;padding:24px;color:#91a0ba}.chart-empty strong{color:#edf3ff;font-size:14px}.chart-empty span{max-width:420px;font-size:12px;line-height:1.6}
+.market-summary{max-width:1050px;margin:0 auto 12px;display:flex;align-items:center;justify-content:space-between}
+.market-summary>div:first-child{display:grid;gap:4px}.feed-status{font-size:11px;color:var(--muted)}
+.coverage{display:grid;text-align:right}.coverage b{font-size:20px}.coverage small{font-size:10px;color:var(--muted)}
+.market-tools{max-width:1050px;margin:0 auto 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.market-tools input{min-width:220px;flex:1;background:#0d1729;border:1px solid var(--line);border-radius:9px;color:var(--text);padding:10px 12px;font:inherit}
+.market-filters{display:flex;gap:6px;flex-wrap:wrap}.market-filter{background:#111a2e;border:1px solid var(--line);border-radius:8px;color:var(--muted);padding:7px 10px;font-size:11px}.market-filter.active{background:#23375d;color:#fff;border-color:#5876bd}
+.markets-card{max-width:1050px;margin:0 auto;padding:10px 16px}
+.markets-heading,.market-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(100px,.8fr) minmax(100px,.8fr) 90px;gap:12px;align-items:center}
+.markets-heading{padding:7px 0 10px;color:var(--muted);font-size:10px;border-bottom:1px solid var(--line)}
+.market-row{width:100%;border:0;border-bottom:1px solid rgba(34,48,74,.7);background:transparent;text-align:left;padding:13px 0;border-radius:0}
+.market-row:last-child{border-bottom:0}.market-row:hover{background:rgba(114,151,255,.07)}
+.market-identity{display:grid;gap:3px}.market-identity b{font-size:13px}.market-identity small{font-size:10px;color:var(--muted)}
+.market-row .price{text-align:left;font-size:13px;font-variant-numeric:tabular-nums}
+.market-row .change{text-align:left;font-size:11px;font-variant-numeric:tabular-nums}
+.market-row .change.up{color:var(--green)}.market-row .change.down{color:var(--red)}
+.market-open{font-size:10px;color:#9eb4e8;text-align:right;white-space:nowrap}
+.feed-needed{color:#c6a76a}
+.market-footnote{max-width:1050px;margin:10px auto;color:var(--muted);font-size:10px;line-height:1.6}
+@media(max-width:600px){.markets-card{padding:8px 11px}.markets-heading,.market-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}.markets-heading span:nth-child(3),.markets-heading span:nth-child(4){display:none}.market-row .market-identity{grid-column:1;grid-row:1}.market-row .price{grid-column:2;grid-row:1;text-align:right}.market-row .change{grid-column:1;grid-row:2}.market-row .market-open{grid-column:2;grid-row:2}.market-tools input{min-width:100%}.market-filters{width:100%;overflow:auto;flex-wrap:nowrap}.market-filter{white-space:nowrap}.market-summary{padding:13px}}
 </style>
 </head>
 <body>
@@ -112,14 +133,25 @@ footer{padding:8px 0 4px}
    <article class="post" data-post-id="sara-1"><div class="posttop"><div class="avatar">S</div><strong>Sara K.</strong><span>· 1 hr ago</span></div><p>Finished reviewing my weekly journal. Process first, results second.</p><span class="tag">Journal</span><div class="post-actions"><button class="reply-toggle" type="button" aria-expanded="false">↩ Reply <span class="reply-count">0</span></button></div><div class="reply-list" hidden></div><form class="reply-form" hidden><input maxlength="500" aria-label="Write a reply" placeholder="Write a reply…"><button type="submit">Reply</button></form></article>
   </section><aside class="card community-side"><h3>Explore topics</h3><button class="topic"># ICT Concepts</button><button class="topic"># Trade setups</button><button class="topic"># Psychology</button><button class="topic"># Market analysis</button><button class="topic"># Journaling</button><p class="tiny muted">Community is currently a local prototype. Posts are sample content.</p></aside></div>
  </section>
- <section class="app-page" id="page-explore"><div class="community-head"><div><div class="eyebrow">DISCOVER</div><h1>Explore</h1><p class="sub">Find markets, strategies and trading ideas.</p></div></div><div class="explore-grid"><section class="card"><div class="cardhead"><h2>Watchlist</h2><span class="tiny muted">11 instruments</span></div><div class="marketlist">
-   <div class="market"><div><div class="mname">Bitcoin</div><div class="msym">BTCUSDT · Crypto</div></div><div class="price">$—</div><div class="change muted">Live data soon</div></div>
-   <div class="market"><div><div class="mname">Ethereum</div><div class="msym">ETHUSDT · Crypto</div></div><div class="price">$—</div><div class="change muted">Live data soon</div></div>
-   <div class="market"><div><div class="mname">Nasdaq 100</div><div class="msym">NAS100 · Index</div></div><div class="price">—</div><div class="change muted">Live data soon</div></div>
-   <div class="market"><div><div class="mname">Gold</div><div class="msym">XAUUSD · Metals</div></div><div class="price">$—</div><div class="change muted">Live data soon</div></div>
-   <div class="market"><div><div class="mname">EUR / USD</div><div class="msym">EURUSD · FX</div></div><div class="price">—</div><div class="change muted">Live data soon</div></div>
-  </div></section><div class="card"><h2>Popular topics</h2><p class="topic"># Nasdaq</p><p class="topic"># Gold</p><p class="topic"># ICT</p><p class="topic"># Risk management</p></div></div></section>
- <section class="app-page" id="page-profile"><div class="community-head"><div><div class="eyebrow">YOUR SPACE</div><h1>Profile & Journal</h1><p class="sub">Your private trading workspace.</p></div></div><section class="card"><div class="cardhead"><h2>Recent journal</h2><span class="tag">Private preview</span></div>
+ <section class="app-page" id="page-explore">
+ <div class="community-head"><div><div class="eyebrow">MARKET DISCOVERY</div><h1>Explore Markets</h1><p class="sub">All 11 Tradivo beta markets in one place.</p></div></div>
+ <div class="market-summary card"><div><strong>Market watch</strong><span id="marketFeedStatus" class="feed-status">Connecting to Binance Futures…</span></div><div class="coverage"><b id="liveCoverage">0 / 11</b><small>live feeds</small></div></div>
+ <div class="market-tools"><input id="marketSearch" type="search" placeholder="Search Bitcoin, Gold, Nasdaq…" aria-label="Search markets"><div class="market-filters"><button class="market-filter active" data-filter="all">All</button><button class="market-filter" data-filter="crypto">Crypto</button><button class="market-filter" data-filter="indices">Indices</button><button class="market-filter" data-filter="commodities">Commodities</button><button class="market-filter" data-filter="forex">Forex</button></div></div>
+ <section class="card markets-card"><div class="markets-heading"><span>Instrument</span><span>Last price</span><span>24h change</span><span></span></div><div class="marketlist" id="exploreMarkets">
+  <button class="market market-row" data-market="BTCUSDT" data-category="crypto" data-chart="BINANCE:BTCUSDT"><span class="market-identity"><b>Bitcoin</b><small>BTCUSDT · Binance Perpetual</small></span><strong class="price" id="price-BTCUSDT">—</strong><span class="change muted" id="change-BTCUSDT">Connecting…</span><span class="market-open">Open chart ↗</span></button>
+  <button class="market market-row" data-market="ETHUSDT" data-category="crypto" data-chart="BINANCE:ETHUSDT"><span class="market-identity"><b>Ethereum</b><small>ETHUSDT · Binance Perpetual</small></span><strong class="price" id="price-ETHUSDT">—</strong><span class="change muted" id="change-ETHUSDT">Connecting…</span><span class="market-open">Open chart ↗</span></button>
+  <button class="market market-row" data-market="LINKUSDT" data-category="crypto" data-chart="BINANCE:LINKUSDT"><span class="market-identity"><b>Chainlink</b><small>LINKUSDT · Binance Perpetual</small></span><strong class="price" id="price-LINKUSDT">—</strong><span class="change muted" id="change-LINKUSDT">Connecting…</span><span class="market-open">Open chart ↗</span></button>
+  <button class="market market-row" data-market="SOLUSDT" data-category="crypto" data-chart="BINANCE:SOLUSDT"><span class="market-identity"><b>Solana</b><small>SOLUSDT · Binance Perpetual</small></span><strong class="price" id="price-SOLUSDT">—</strong><span class="change muted" id="change-SOLUSDT">Connecting…</span><span class="market-open">Open chart ↗</span></button>
+  <button class="market market-row" data-market="XAUUSD" data-category="commodities" data-chart="OANDA:XAUUSD"><span class="market-identity"><b>Gold / USD</b><small>XAUUSD · Metals</small></span><strong class="price">—</strong><span class="change feed-needed">Feed required</span><span class="market-open">Open chart ↗</span></button>
+  <button class="market market-row" data-market="NAS100" data-category="indices" data-chart="NASDAQ:NDX"><span class="market-identity"><b>Nasdaq 100</b><small>NAS100 · Index</small></span><strong class="price">—</strong><span class="change feed-needed">Feed required</span><span class="market-open">Open chart ↗</span></button>
+  <button class="market market-row" data-market="US30" data-category="indices" data-chart="TVC:DJI"><span class="market-identity"><b>Dow Jones</b><small>US30 · Index</small></span><strong class="price">—</strong><span class="change feed-needed">Feed required</span><span class="market-open">Open chart ↗</span></button>
+  <button class="market market-row" data-market="SPX" data-category="indices" data-chart="SP:SPX"><span class="market-identity"><b>S&amp;P 500</b><small>SPX · Index</small></span><strong class="price">—</strong><span class="change feed-needed">Feed required</span><span class="market-open">Open chart ↗</span></button>
+  <button class="market market-row" data-market="XAGUSD" data-category="commodities" data-chart="OANDA:XAGUSD"><span class="market-identity"><b>Silver / USD</b><small>XAGUSD · Metals</small></span><strong class="price">—</strong><span class="change feed-needed">Feed required</span><span class="market-open">Open chart ↗</span></button>
+  <button class="market market-row" data-market="USOIL" data-category="commodities" data-chart="NYMEX:CL1!"><span class="market-identity"><b>Crude Oil</b><small>USOIL · Energy</small></span><strong class="price">—</strong><span class="change feed-needed">Feed required</span><span class="market-open">Open chart ↗</span></button>
+  <button class="market market-row" data-market="EURUSD" data-category="forex" data-chart="FX:EURUSD"><span class="market-identity"><b>EUR / USD</b><small>EURUSD · Forex</small></span><strong class="price">—</strong><span class="change feed-needed">Feed required</span><span class="market-open">Open chart ↗</span></button>
+ </div></section>
+ <p class="market-footnote">Crypto quotes use Binance USDⓈ-M perpetual market streams. The other seven markets are listed, but their live prices and candles will appear only after a licensed market-data provider and secure server feed are connected. No placeholder prices are shown.</p>
+</section><section class="app-page" id="page-profile"><div class="community-head"><div><div class="eyebrow">YOUR SPACE</div><h1>Profile & Journal</h1><p class="sub">Your private trading workspace.</p></div></div><section class="card"><div class="cardhead"><h2>Recent journal</h2><span class="tag">Private preview</span></div>
    <div class="journalrow"><div><strong>Nasdaq · NY session</strong><small>Setup review · Waiting for entry</small></div><span class="tiny muted">Today</span></div>
    <div class="journalrow"><div><strong>Gold · London session</strong><small>Market structure notes</small></div><span class="tiny muted">Yesterday</span></div>
    <div class="journalrow"><div><strong>BTC · Weekly review</strong><small>Risk management · Reflection</small></div><span class="tiny muted">Jun 08</span></div>
@@ -146,21 +178,213 @@ function seedDemoCandles(symbol,period='15m'){
  for(let i=119;i>=0;i--){const open=price, drift=(rand()-.49)*price*.003;price=Math.max(.0001,price+drift);const close=price,spread=Math.abs(drift)+price*.0005;rows.push({time:now-i*step,open,high:Math.max(open,close)+rand()*spread,low:Math.min(open,close)-rand()*spread,close});}
  return rows;
 }
+let chartSocket=null, chartLoadToken=0;
 function loadTradivoChart(symbol){
- const target=document.getElementById('tradivo_chart');if(!target)return;
+ const token=++chartLoadToken, target=document.getElementById('tradivo_chart');
+ if(!target)return;
+ if(chartSocket){chartSocket.close();chartSocket=null;}
  if(!window.LightweightCharts){target.innerHTML='<div style="padding:24px;color:#91a0ba">Chart engine is loading…</div>';return;}
  if(tradivoChart){tradivoChart.remove();tradivoChart=null;}
  target.innerHTML='';
  tradivoChart=LightweightCharts.createChart(target,{width:target.clientWidth,height:target.clientHeight,layout:{background:{color:'#0b1220'},textColor:'#91a0ba'},grid:{vertLines:{color:'rgba(145,160,186,.08)'},horzLines:{color:'rgba(145,160,186,.08)'}},rightPriceScale:{borderColor:'#22304a'},timeScale:{borderColor:'#22304a',timeVisible:true},crosshair:{mode:0}});
  candleSeries=tradivoChart.addCandlestickSeries({upColor:'#32d49a',downColor:'#ff6b7a',borderUpColor:'#32d49a',borderDownColor:'#ff6b7a',wickUpColor:'#32d49a',wickDownColor:'#ff6b7a'});
- candleSeries.setData(seedDemoCandles(symbol,document.getElementById('chartInterval')?.value||'15m'));
- tradivoChart.timeScale().fitContent();
- if(window.ResizeObserver){new ResizeObserver(()=>{if(tradivoChart)tradivoChart.applyOptions({width:target.clientWidth,height:target.clientHeight});}).observe(target);}
- document.getElementById('chartStatus').textContent='Sample data · Not live';
+ const interval=document.getElementById('chartInterval')?.value||'15m';
+ const match=symbol.match(/^BINANCE:(BTCUSDT|ETHUSDT|LINKUSDT|SOLUSDT)$/);
+ if(!match){document.getElementById('chartStatus').textContent='Live feed required · no sample prices';target.innerHTML='<div class="chart-empty"><strong>Live market feed not connected</strong><span>This instrument is in Explore. Connect a market-data provider to load real candles and quotes.</span></div>';return;}
+ const pair=match[1].toLowerCase();
+ document.getElementById('chartStatus').textContent='Loading Binance perpetual data…';
+ fetch('https://fapi.binance.com/fapi/v1/klines?symbol='+pair.toUpperCase()+'&interval='+interval+'&limit=300')
+  .then(res=>{if(!res.ok)throw new Error('Historical candle request failed');return res.json();})
+  .then(rows=>{
+   if(token!==chartLoadToken)return;
+   candleSeries.setData(rows.map(r=>({time:Math.floor(r[0]/1000),open:+r[1],high:+r[2],low:+r[3],close:+r[4]})));
+   tradivoChart.timeScale().fitContent();
+   document.getElementById('chartStatus').textContent='Live · Binance USDⓈ-M Perpetual';
+   chartSocket=new WebSocket('wss://fstream.binance.com/market/stream?streams='+pair+'@kline_'+interval);
+   chartSocket.onmessage=event=>{if(token!==chartLoadToken)return;try{const packet=JSON.parse(event.data),k=packet.data?.k;if(k)candleSeries.update({time:Math.floor(k.t/1000),open:+k.o,high:+k.h,low:+k.l,close:+k.c});}catch(e){}};
+   chartSocket.onerror=()=>{if(token===chartLoadToken)document.getElementById('chartStatus').textContent='Historical loaded · live stream disconnected';};
+   chartSocket.onclose=()=>{if(token===chartLoadToken)document.getElementById('chartStatus').textContent='Reconnecting required';};
+  })
+  .catch(error=>{if(token!==chartLoadToken)return;document.getElementById('chartStatus').textContent='Binance feed unavailable';target.innerHTML='<div class="chart-empty"><strong>Could not load live Binance candles</strong><span>Check your connection and try again.</span></div>';});
+ if(window.ResizeObserver){new ResizeObserver(()=>{if(tradivoChart&&token===chartLoadToken)tradivoChart.applyOptions({width:target.clientWidth,height:target.clientHeight});}).observe(target);}
 }
 const lcScript=document.createElement('script');lcScript.src='https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js';lcScript.async=true;lcScript.onload=()=>loadTradivoChart(document.getElementById('chartSymbol').value);lcScript.onerror=()=>{document.getElementById('tradivo_chart').innerHTML='<div style="padding:24px;color:#ff9aa5">Could not load chart engine. Check your internet connection.</div>';};document.head.appendChild(lcScript);
 document.getElementById('chartSymbol').addEventListener('change',e=>loadTradivoChart(e.target.value));
 document.getElementById('chartInterval').addEventListener('change',()=>loadTradivoChart(document.getElementById('chartSymbol').value));
+
+const marketSocketUrl='wss://fstream.binance.com/market/stream?streams=btcusdt@ticker/ethusdt@ticker/linkusdt@ticker/solusdt@ticker';
+let marketSocket=null, marketRetry=0, liveSymbols=new Set();
+function fmtMarketPrice(value){const n=Number(value);return n>=1000?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):n>=1?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:4}):n.toLocaleString('en-US',{minimumFractionDigits:4,maximumFractionDigits:6});}
+function updateMarketTicker(t){
+ const symbol=t.s,price=document.getElementById('price-'+symbol),change=document.getElementById('change-'+symbol);if(!price||!change)return;
+ price.textContent='
+
+
+
+document.querySelectorAll('.bottom-tab').forEach(tab=>tab.addEventListener('click',()=>{
+ const page=tab.dataset.page;document.querySelectorAll('.bottom-tab').forEach(t=>t.classList.toggle('active',t===tab));
+ document.querySelectorAll('.app-page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));
+ if(page==='chart'&&tradivoChart){setTimeout(()=>tradivoChart.applyOptions({width:document.getElementById('tradivo_chart').clientWidth,height:document.getElementById('tradivo_chart').clientHeight}),80);}
+}));
+document.getElementById('newPostBtn')?.addEventListener('click',()=>alert('Post publishing will be connected when the community backend is added.'));
+
+// Community replies are saved in this browser for this prototype.
+const REPLY_KEY='tradivo-community-replies-v1';
+let communityReplies={};
+try{communityReplies=JSON.parse(localStorage.getItem(REPLY_KEY)||'{}')||{};}catch(e){communityReplies={};}
+function saveReplies(){try{localStorage.setItem(REPLY_KEY,JSON.stringify(communityReplies));}catch(e){alert('Could not save replies in this browser.');}}
+function makeReplyNode(reply,postId){
+  const item=document.createElement('div');item.className='reply-item';
+  const meta=document.createElement('div');meta.className='reply-meta';
+  const author=document.createElement('strong');author.textContent=reply.author||'meti 👑';
+  const time=document.createElement('span');time.textContent=reply.time||'just now';
+  meta.append(author,time);
+  const body=document.createElement('p');body.textContent=reply.text;
+  const answer=document.createElement('button');answer.type='button';answer.className='reply-to-reply';answer.textContent='↳ Reply';
+  item.append(meta,body,answer);
+  answer.addEventListener('click',()=>{
+    let form=item.querySelector('.nested-reply-form');
+    if(form){form.hidden=!form.hidden;return;}
+    form=document.createElement('form');form.className='reply-form nested-reply-form';
+    const input=document.createElement('input');input.maxLength=500;input.placeholder='Reply to this comment…';input.setAttribute('aria-label','Reply to this comment');
+    const send=document.createElement('button');send.type='submit';send.textContent='Reply';
+    form.append(input,send);item.append(form);
+    form.addEventListener('submit',e=>{
+      e.preventDefault();const value=input.value.trim();if(!value)return;
+      reply.children=reply.children||[];reply.children.push({author:'meti 👑',text:value,time:'just now',children:[]});
+      saveReplies();renderPost(postId); 
+    });
+    input.focus();
+  });
+  if(reply.children&&reply.children.length){
+    const children=document.createElement('div');children.className='reply-list';
+    reply.children.forEach(child=>children.append(makeReplyNode(child,postId)));item.append(children);
+  }
+  return item;
+}
+function renderPost(postId){
+  const post=document.querySelector('[data-post-id="'+postId+'"]');if(!post)return;
+  const replies=communityReplies[postId]||[];
+  const list=post.querySelector('.reply-list');list.replaceChildren();
+  replies.forEach(reply=>list.append(makeReplyNode(reply,postId)));
+  list.hidden=replies.length===0;
+  post.querySelector('.reply-count').textContent=String(replies.reduce((n,r)=>n+1+(r.children||[]).length,0));
+}
+document.querySelectorAll('.post[data-post-id]').forEach(post=>{
+  const id=post.dataset.postId;
+  post.querySelector('.reply-toggle').addEventListener('click',()=>{
+    const form=post.querySelector(':scope > .reply-form');form.hidden=!form.hidden;
+    post.querySelector('.reply-toggle').setAttribute('aria-expanded',String(!form.hidden));
+    if(!form.hidden)form.querySelector('input').focus();
+  });
+  post.querySelector(':scope > .reply-form').addEventListener('submit',e=>{
+    e.preventDefault();const input=e.currentTarget.querySelector('input');const value=input.value.trim();if(!value)return;
+    communityReplies[id]=communityReplies[id]||[];
+    communityReplies[id].push({author:'meti 👑',text:value,time:'just now',children:[]});
+    saveReplies();input.value='';e.currentTarget.hidden=true;
+    post.querySelector('.reply-toggle').setAttribute('aria-expanded','false');renderPost(id);
+  });
+  renderPost(id);
+});
+
+// Tradivo drawing tools: local SVG overlay, saved in this browser.
+(()=>{
+ const svg=document.getElementById('drawingLayer'), toolSelect=document.getElementById('drawTool');
+ if(!svg||!toolSelect)return;
+ const color=document.getElementById('drawColor'), width=document.getElementById('drawWidth');
+ const hint=document.getElementById('drawHint'), undo=document.getElementById('drawUndo'), clear=document.getElementById('drawClear');
+ const KEY='tradivo-drawings-v1'; let shapes=[],start=null,current=null,preview=null,points=[];
+ const ns='http://www.w3.org/2000/svg';
+ function el(tag,attrs={}){const n=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>n.setAttribute(k,v));return n;}
+ function dims(){const b=svg.getBoundingClientRect();return {w:b.width,h:b.height};}
+ function xy(e){const b=svg.getBoundingClientRect();return {x:e.clientX-b.left,y:e.clientY-b.top};}
+ function base(){return {'class':'drawing',fill:'none',stroke:color.value,'stroke-width':width.value,'stroke-linecap':'round','stroke-linejoin':'round'};}
+ function line(x1,y1,x2,y2,extra={}){return el('line',{...base(),x1,y1,x2,y2,...extra});}
+ function addText(x,y,value){const t=el('text',{x,y,fill:color.value,'font-size':'14','font-family':'Arial, sans-serif','class':'drawing'});t.textContent=value;return t;}
+ function drawFib(x1,y1,x2,y2,fan=false){
+  const g=el('g');const levels=[0,.236,.382,.5,.618,.786,1],labels=['0','0.236','0.382','0.5','0.618','0.786','1'];
+  levels.forEach((v,i)=>{const y=y1+(y2-y1)*v;g.append(line(x1,y,x2,y,{'stroke-opacity':'.9'}));const t=addText(Math.min(x1,x2)+5,y-4,labels[i]);t.setAttribute('font-size','10');g.append(t);if(fan)g.append(line(x1,y1,x2,y));});
+  g.append(line(x1,y1,x2,y2,{'stroke-dasharray':'4 4'}));return g;
+ }
+ function build(type,a,b,extra={}){
+  const x1=a.x,y1=a.y,x2=b.x,y2=b.y,dx=x2-x1,dy=y2-y1;
+  if(type==='horizontal')return line(0,y1,dims().w,y1);
+  if(type==='horizontalray')return line(x1,y1,dims().w,y1);
+  if(type==='vertical')return line(x1,0,x1,dims().h);
+  if(type==='cross'){const g=el('g');g.append(line(0,y1,dims().w,y1));g.append(line(x1,0,x1,dims().h));return g;}
+  if(['trend','ray','extended','arrow','info','trendangle'].includes(type)){
+   let X1=x1,Y1=y1,X2=x2,Y2=y2;
+   if(type==='ray'||type==='extended'){const k=type==='ray'?Math.max(dims().w/Math.max(1,Math.abs(dx)),dims().h/Math.max(1,Math.abs(dy))):Math.max(dims().w,dims().h)*2/Math.max(1,Math.hypot(dx,dy));X2=x1+dx*k;Y2=y1+dy*k;if(type==='extended'){X1=x1-dx*k;Y1=y1-dy*k;}}
+   const attrs=type==='arrow'?{'marker-end':'url(#drawArrow)'}:{};const g=el('g');g.append(line(X1,Y1,X2,Y2,attrs));
+   if(type==='info'){g.append(line(X1,Y1,X2,Y2,{'stroke-dasharray':'5 4'}));g.append(addText(x2+7,y2-8,Math.round(Math.hypot(dx,dy))+' px'));}
+   if(type==='trendangle'){g.append(addText(x2+7,y2-8,(Math.atan2(-dy,dx)*180/Math.PI).toFixed(1)+'°'));}
+   return g;
+  }
+  if(['rectangle','dateRange','priceRange','measure','long','short','rotatedrect'].includes(type)){
+   const g=el('g'),left=Math.min(x1,x2),top=Math.min(y1,y2),w=Math.abs(dx),h=Math.abs(dy);
+   if(type==='rotatedrect'){const cx=(x1+x2)/2,cy=(y1+y2)/2;g.append(el('polygon',{...base(),points:`${cx},${y1} ${x2},${cy} ${cx},${y2} ${x1},${cy}`}));}
+   else {
+    let fill='none';if(type==='long'||type==='short')fill='rgba(50,212,154,.12)';
+    g.append(el('rect',{...base(),x:left,y:top,width:Math.max(w,2),height:Math.max(h,2),fill}));
+    if(type==='long'||type==='short'){const mid=top+h*.55;g.append(el('rect',{...base(),x:left,y:type==='long'?top:mid,width:Math.max(w,2),height:Math.max(2,h*.45),fill:type==='long'?'rgba(50,212,154,.18)':'rgba(255,107,122,.18)',stroke:type==='long'?'#32d49a':'#ff6b7a'}));g.append(line(left,mid,left+w,mid,{'stroke-dasharray':'4 3'}));g.append(addText(left+5,top+14,type==='long'?'LONG POSITION':'SHORT POSITION'));}
+    if(type==='measure'||type==='priceRange'||type==='dateRange'){g.append(line(x1,y1,x2,y2,{'stroke-dasharray':'4 3'}));g.append(addText(left+5,top-6,Math.round(w)+' px × '+Math.round(h)+' px'));}
+   }return g;
+  }
+  if(type==='ellipse')return el('ellipse',{...base(),cx:(x1+x2)/2,cy:(y1+y2)/2,rx:Math.max(1,Math.abs(dx)/2),ry:Math.max(1,Math.abs(dy)/2)});
+  if(type==='triangle')return el('polygon',{...base(),points:`${x1},${y2} ${(x1+x2)/2},${y1} ${x2},${y2}`});
+  if(type==='fib'||type==='fibext')return drawFib(x1,y1,x2,y2,false);
+  if(type==='fibfan'||type==='gannfan')return drawFib(x1,y1,x2,y2,true);
+  if(type==='fibtime'){const g=el('g');[1,2,3,5,8,13].forEach(n=>g.append(line(x1+dx*(n/13),0,x1+dx*(n/13),dims().h,{'stroke-dasharray':'3 4'})));return g;}
+  if(type==='gannbox'||type==='parallel'||type==='regression'||type==='flatbottom'||type==='pitchfork'||type==='xabcd'){
+   const g=el('g');g.append(el('rect',{...base(),x:Math.min(x1,x2),y:Math.min(y1,y2),width:Math.max(2,Math.abs(dx)),height:Math.max(2,Math.abs(dy)),'stroke-dasharray':type==='gannbox'?'5 3':'none'}));g.append(line(x1,y1,x2,y2));g.append(line(x1,y2,x2,y1));if(type==='pitchfork'){g.append(line(x1,y1,(x1+x2)/2,y2));g.append(line(x2,y1,(x1+x2)/2,y2));}return g;
+  }
+  if(type==='callout'||type==='priceLabel'){const g=el('g');g.append(el('rect',{...base(),x:x2,y:y2-23,width:Math.max(75,extra.text.length*7+18),height:25,rx:5,fill:'#17233b'}));g.append(addText(x2+8,y2-6,extra.text));if(type==='callout')g.append(line(x1,y1,x2,y2));return g;}
+  if(type==='polyline'||type==='brush'||type==='highlighter'){return el('polyline',{...base(),points:points.map(p=>p.x+','+p.y).join(' '),fill:'none','stroke-width':type==='highlighter'?Math.max(8,Number(width.value)*5):width.value,'stroke-opacity':type==='highlighter'?'.28':'1'});}
+  return line(x1,y1,x2,y2);
+ }
+ function persist(){try{localStorage.setItem(KEY,JSON.stringify(shapes.map(n=>n.outerHTML)));}catch(e){hint.textContent='Could not save drawings in this browser';}}
+ function restore(){try{shapes=(JSON.parse(localStorage.getItem(KEY)||'[]')).map(s=>{const t=document.createElementNS(ns,'g');t.innerHTML=s;return t.firstElementChild;}).filter(Boolean);shapes.forEach(n=>svg.append(n));}catch(e){shapes=[];}}
+ function finish(node){if(!node)return;svg.append(node);shapes.push(node);persist();}
+ function active(){const on=toolSelect.value!=='cursor';svg.classList.toggle('active',on);hint.textContent=on?'Tap or drag on chart to draw · drawings save in this browser':'Select a tool to start drawing';}
+ toolSelect.addEventListener('change',active);
+ svg.addEventListener('pointerdown',e=>{if(toolSelect.value==='cursor')return;e.preventDefault();svg.setPointerCapture(e.pointerId);start=xy(e);current=start;points=[start];const type=toolSelect.value;if(type==='text'||type==='callout'||type==='priceLabel'){const value=prompt('Enter text for your drawing:');if(value){const n=addText(start.x,start.y,value);if(type!=='text'){const g=el('g');g.append(el('rect',{...base(),x:start.x,y:start.y-22,width:Math.max(75,value.length*7+16),height:26,rx:5,fill:'#17233b'}));g.append(addText(start.x+7,start.y-5,value));finish(g);}else finish(n);}start=null;return;}preview=el('g');svg.append(preview);});
+ svg.addEventListener('pointermove',e=>{if(!start)return;current=xy(e);if(['brush','highlighter','polyline'].includes(toolSelect.value))points.push(current);if(preview){preview.replaceChildren();preview.append(build(toolSelect.value,start,current));}});
+ svg.addEventListener('pointerup',e=>{if(!start)return;const end=xy(e);if(preview){preview.remove();preview=null;}let node;if(['brush','highlighter','polyline'].includes(toolSelect.value))node=build(toolSelect.value,start,end);else node=build(toolSelect.value,start,end);finish(node);start=null;current=null;points=[];});
+ undo.addEventListener('click',()=>{const n=shapes.pop();if(n)n.remove();persist();});
+ clear.addEventListener('click',()=>{if(!confirm('Remove all drawings from this chart on this browser?'))return;shapes.forEach(n=>n.remove());shapes=[];persist();});
+ window.addEventListener('resize',()=>{});
+ restore();active();
+})();
+
+</script>
+</body></html>+fmtMarketPrice(t.c);const pct=Number(t.P),positive=pct>=0;
+ change.textContent=(positive?'+':'')+pct.toFixed(2)+'% · 24h';change.classList.toggle('up',positive);change.classList.toggle('down',!positive);change.classList.remove('muted');
+ const row=price.closest('.market-row');if(row)row.dataset.live='true';
+ liveSymbols.add(symbol);document.getElementById('liveCoverage').textContent=liveSymbols.size+' / 11';
+}
+function connectMarketStream(){
+ try{marketSocket=new WebSocket(marketSocketUrl);
+ marketSocket.onopen=()=>{marketRetry=0;document.getElementById('marketFeedStatus').textContent='Binance Futures connected · live quotes';};
+ marketSocket.onmessage=e=>{try{const packet=JSON.parse(e.data);if(packet.data)updateMarketTicker(packet.data);}catch(err){}};
+ marketSocket.onerror=()=>{document.getElementById('marketFeedStatus').textContent='Binance stream error · retrying';};
+ marketSocket.onclose=()=>{document.getElementById('marketFeedStatus').textContent='Disconnected · reconnecting';if(marketRetry<20){marketRetry++;setTimeout(connectMarketStream,Math.min(15000,1000*marketRetry));}};
+ }catch(e){document.getElementById('marketFeedStatus').textContent='Live stream unavailable in this browser';}
+}
+connectMarketStream();
+document.querySelectorAll('.market-row').forEach(row=>row.addEventListener('click',()=>{
+ const symbol=row.dataset.chart;document.getElementById('chartSymbol').value=symbol;
+ document.querySelectorAll('.bottom-tab').forEach(t=>t.classList.toggle('active',t.dataset.page==='chart'));
+ document.querySelectorAll('.app-page').forEach(p=>p.classList.toggle('active',p.id==='page-chart'));
+ loadTradivoChart(symbol);
+}));
+document.getElementById('marketSearch')?.addEventListener('input',e=>{
+ const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.market-row').forEach(row=>row.hidden=!row.innerText.toLowerCase().includes(q));
+});
+document.querySelectorAll('.market-filter').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.market-filter').forEach(b=>b.classList.toggle('active',b===btn));
+ const f=btn.dataset.filter;document.querySelectorAll('.market-row').forEach(row=>row.hidden=(f!=='all'&&row.dataset.category!==f));
+}));
+
 
 
 
