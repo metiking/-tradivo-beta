@@ -214,6 +214,89 @@ footer{font-family:'Vazirmatn',sans-serif;font-size:12px}
 @media(max-width:900px){.chart-workspace{grid-template-columns:minmax(0,1fr) 230px;gap:8px}}
 @media(max-width:700px){.chart-workspace{grid-template-columns:1fr;gap:8px}.chart-watchlist.watch-panel{max-height:230px;overflow:auto}.watch-panel .watch-item{display:inline-flex;vertical-align:top;width:calc(50% - 5px);margin:2px}.watch-panel .watchlist-note{padding:6px}.watch-panel-tabs{position:sticky;top:0;background:#101d32;z-index:2}.price-alert-form{max-width:none}}
 
+
+/* Tradivo visual preview — Faraz-inspired terminal language, original styling */
+:root{
+ --bg:#070d18;--panel:#0d1728;--panel2:#101e33;--line:#223a58;
+ --text:#edf5ff;--muted:#9aadc6;--blue:#3b9eff;--cyan:#16c7d9;
+ --green:#21c995;--red:#ff667d;--gold:#e8bd67;
+}
+html,body{background:#070d18;color:var(--text)}
+body{background:radial-gradient(ellipse at 50% -25%,rgba(27,91,145,.24),transparent 52%),#070d18}
+.top{background:rgba(7,14,26,.96);border-bottom:1px solid #203653;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.logo{background:linear-gradient(135deg,#168fc9,#16c7d9);box-shadow:0 5px 18px rgba(22,199,217,.2)}
+.brand span{color:#27c6d8}
+.pill{background:#0d1b2e;border-color:#294462;color:#c5d5e9}
+.avatar{background:#123d5c;color:#b9f4f4}
+.card,.side{background:linear-gradient(145deg,rgba(14,27,46,.98),rgba(9,18,32,.98));border:1px solid #223a58;box-shadow:0 14px 36px rgba(0,0,0,.18)}
+.btn{background:#10233b;border-color:#2a4565;color:#dcecff;transition:.18s ease}
+.btn:hover,.chartcontrols button:hover,.drawing-toolbar button:hover{border-color:var(--cyan);background:#15304a}
+.btn.primary{background:linear-gradient(110deg,#168bc5,#13aebe);border-color:#1baec6;color:#fff;box-shadow:0 6px 20px rgba(19,174,190,.18)}
+.bottom-nav{background:rgba(6,13,24,.97);border-top:1px solid #203a57;box-shadow:0 -10px 28px rgba(0,0,0,.18)}
+.bottom-tab{transition:.18s ease}.bottom-tab.active{color:#fff}.bottom-tab.active span{color:#22c7d8}
+.app-page{animation:tradivoFade .22s ease}
+@keyframes tradivoFade{from{opacity:.72;transform:translateY(4px)}to{opacity:1;transform:none}}
+.community-head{padding:10px 2px 14px;border-bottom:1px solid rgba(47,77,111,.48);margin-bottom:18px}
+.community-head h1{font-size:27px}
+.eyebrow{color:#31c4d5}
+.sub{color:#a7b8ce}
+.market-summary.card{background:linear-gradient(110deg,#102b45,#0d1a2e);border-color:#2a4d6c}
+.coverage b{color:#40d2d7;font-variant-numeric:tabular-nums}
+.market-tools input{background:#091526;border-color:#29435f}
+.market-tools input:focus{outline:1px solid #20bfd0;border-color:#20bfd0}
+.market-filter{background:#0e1b2d;border-color:#29425e;color:#b1c2d7}
+.market-filter.active{background:#123b55;border-color:#1baec6;color:#e9ffff}
+.markets-card{background:#0b1728}
+.markets-heading{color:#91a9c2;border-color:#29405c}
+.market-row{border-color:rgba(47,73,103,.5);transition:background .16s ease}
+.market-row:hover{background:rgba(24,166,193,.08)}
+.market-identity b{color:#eaf5ff}
+.market-open{color:#35c5d4}
+.feed-needed{color:#d8b66d}
+#page-chart{background:#070d18}
+#page-chart>section.card{background:#081321;border-color:#223b58}
+#page-chart .cardhead{border-color:#203954}
+#page-chart .chartwrap{background:#07111e;border-color:#1f3a56}
+#page-chart .chartcontrols select,#page-chart .drawing-toolbar select,#page-chart .drawing-toolbar button{background:#10233a;border-color:#294967;color:#d9eaff}
+#page-chart .indicator-toggle{background:#102138;border-color:#29435f;color:#b8cce1}
+#page-chart .indicator-toggle.active{background:#12445a;border-color:#18b8c9;color:#efffff}
+#page-chart .chart-quote-strip strong{color:#f2f8ff}
+#page-chart .chart-watchlist,.chart-watchlist{background:#0c1a2d;border-color:#25415f}
+.watchlist-head,.watch-panel-label{color:#a9bdd3}
+.watch-item{border-color:rgba(49,77,108,.5)}
+.watch-item:hover,.watch-item.active{background:rgba(19,174,190,.1);border-color:#1a9db7}
+.watch-item.active strong{color:#38ced6}
+.watch-panel-tab.active{color:#48d0dc;border-color:#24b6c8}
+.price-alert-form input,.price-alert-form select{background:#091526;border-color:#2b4663;color:#eaf5ff}
+.alert-create{background:#118fb2;color:white}
+.community-layout>.card:first-child,.community-side{background:#0c192b;border-color:#263f5c}
+.community-empty{border:1px dashed #294968;border-radius:13px;background:linear-gradient(145deg,rgba(17,44,66,.3),rgba(10,24,40,.12))}
+.community-empty-icon{border-color:#1e7188;color:#36cbd4;background:rgba(17,139,164,.1)}
+.community-empty h3{color:#effaff}
+.topic{background:#0e2035;border-color:#284663;color:#c1d5e8;text-align:right;transition:.16s ease}
+.topic:hover{background:#12344b;border-color:#1aaabd;color:white}
+#page-profile .profile-hero{display:flex;align-items:center;gap:16px;padding:20px;margin:0 auto 14px;max-width:1050px;background:linear-gradient(110deg,#102d48,#0c192b);border:1px solid #2b4a68;border-radius:16px}
+.profile-avatar{width:62px;height:62px;flex:0 0 62px;border-radius:17px;display:grid;place-items:center;background:linear-gradient(135deg,#168fc9,#16c7d9);font-size:22px;font-weight:900;color:white;box-shadow:0 8px 24px rgba(22,199,217,.18)}
+.profile-identity{min-width:0;flex:1}.profile-identity strong{display:block;font-size:19px}.profile-identity small{display:block;color:#9eb4cc;margin-top:3px}
+.profile-state{border:1px solid #2a6473;background:rgba(22,199,217,.08);color:#65dce0;padding:6px 10px;border-radius:20px;font-size:11px;white-space:nowrap}
+#page-profile .profile-metrics{max-width:1050px;margin:0 auto 14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#page-profile .profile-metric{padding:15px 17px;border:1px solid #243e5b;background:#0d1b2e;border-radius:13px}
+#page-profile .profile-metric small{display:block;color:#9db0c8;font-size:12px}
+#page-profile .profile-metric strong{display:block;margin-top:7px;font-size:21px;color:#eaf7ff}
+#page-profile>section.card{background:#0c192b;border-color:#263f5c}
+#page-profile .journalrow{border-color:rgba(49,77,108,.55)}
+#page-profile .journalrow strong{color:#eaf5ff}
+#page-profile .notice{max-width:1050px;margin:14px auto 0;border-color:#67542c;background:rgba(126,93,30,.12);color:#e4ca8e}
+@media(max-width:600px){
+ #page-profile .profile-hero{padding:15px;gap:11px}
+ .profile-avatar{width:52px;height:52px;flex-basis:52px;border-radius:14px}
+ .profile-identity strong{font-size:16px}
+ .profile-state{font-size:10px;padding:5px 7px}
+ #page-profile .profile-metrics{gap:7px}
+ #page-profile .profile-metric{padding:12px 10px}
+ #page-profile .profile-metric strong{font-size:17px}
+}
+
 </style>
 <script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js';"></script>
 </head>
@@ -294,7 +377,7 @@ footer{font-family:'Vazirmatn',sans-serif;font-size:12px}
   <button class="market market-row" data-market="EURUSD" data-category="forex" data-chart="FX:EURUSD"><span class="market-identity"><b>EUR / USD</b><small>EURUSD · Forex</small></span><strong class="price">—</strong><span class="change feed-needed">Feed required</span><span class="market-open">Open chart ↗</span></button>
  </div></section>
  <p class="market-footnote">قیمت زنده چهار بازار رمزارزی از جریان داده Binance دریافت می‌شود. برای نمایش قیمت و کندل هفت بازار دیگر، اتصال منبع داده دارای مجوز و سرور امن لازم است. هیچ قیمت ساختگی نمایش داده نمی‌شود.</p>
-</section><section class="app-page" id="page-profile"><div class="community-head"><div><div class="eyebrow">فضای شخصی</div><h1>پروفایل و ژورنال</h1><p class="sub">فضای شخصی معاملات و یادداشت‌ها</p></div></div><section class="card"><div class="cardhead"><h2>یادداشت‌های اخیر</h2><span class="tag">پیش‌نمایش خصوصی</span></div>
+</section><section class="app-page" id="page-profile"><div class="community-head"><div><div class="eyebrow">فضای شخصی</div><h1>پروفایل و ژورنال</h1><p class="sub">مرکز مدیریت فعالیت‌ها و مرور معاملات</p></div></div><div class="profile-hero"><div class="profile-avatar">M</div><div class="profile-identity"><strong>meti 👑</strong><small>عضو تریدوو · فضای شخصی معامله‌گر</small></div><span class="profile-state">پیش‌نمایش حساب</span></div><div class="profile-metrics"><div class="profile-metric"><small>تعداد معاملات</small><strong>—</strong></div><div class="profile-metric"><small>نرخ برد</small><strong>—</strong></div><div class="profile-metric"><small>سود و زیان</small><strong>—</strong></div></div><section class="card"><div class="cardhead"><h2>ژورنال معاملاتی</h2><span class="tag">نمونه نمایشی</span></div>
    <div class="journalrow"><div><strong>Nasdaq · NY session</strong><small>بررسی ستاپ · انتظار برای ورود</small></div><span class="tiny muted">امروز</span></div>
    <div class="journalrow"><div><strong>Gold · London session</strong><small>یادداشت ساختار بازار</small></div><span class="tiny muted">دیروز</span></div>
    <div class="journalrow"><div><strong>BTC · Weekly review</strong><small>مدیریت ریسک · مرور معامله</small></div><span class="tiny muted">Jun 08</span></div>
