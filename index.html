@@ -484,7 +484,7 @@ document.addEventListener('click',e=>{
 <script>
 
 let tradivoChart=null, candleSeries=null, volumeSeries=null, sma20Series=null, sma50Series=null;
-let chartSocket=null, chartLoadToken=0, chartResizeObserver=null, chartBars=[];
+let chartSocket=null, chartLoadToken=0, chartResizeObserver=null, chartPollTimer=null, chartBars=[];
 const chartNames={'BINANCE:BTCUSDT':'Bitcoin · BTCUSDT','BINANCE:ETHUSDT':'Ethereum · ETHUSDT','BINANCE:LINKUSDT':'Chainlink · LINKUSDT','BINANCE:SOLUSDT':'Solana · SOLUSDT','OANDA:XAUUSD':'Gold / USD · XAUUSD','OANDA:XAGUSD':'Silver / USD · XAGUSD','FX:EURUSD':'EUR / USD · EURUSD','NASDAQ:NDX':'Nasdaq 100 · NAS100','TVC:DJI':'Dow Jones · US30','SP:SPX':'S&P 500 · SPX','NYMEX:CL1!':'Crude Oil · WTI'};
 const krakenPairs={'BTCUSDT':'BTC/USD','ETHUSDT':'ETH/USD','LINKUSDT':'LINK/USD','SOLUSDT':'SOL/USD'};
 const krakenRestPairs={'BTCUSDT':'XBTUSD','ETHUSDT':'ETHUSD','LINKUSDT':'LINKUSD','SOLUSDT':'SOLUSD'};
@@ -517,6 +517,31 @@ function setChartQuote(symbol,price,change,source){
  if(c&&change!==null&&change!==undefined){c.textContent=(change>=0?'+':'')+Number(change).toFixed(2)+'% · '+source;c.style.color=change>=0?'#32d49a':'#ff6b7a';}
 }
 async function fetchChartBars(symbol,interval){
+ const yahooSymbols={'OANDA:XAUUSD':'GC=F','OANDA:XAGUSD':'SI=F','FX:EURUSD':'EURUSD=X','NASDAQ:NDX':'^NDX','TVC:DJI':'^DJI','SP:SPX':'^GSPC','NYMEX:CL1!':'CL=F'};
+ if(yahooSymbols[symbol]){
+  const yf=yahooSymbols[symbol],yfInterval=interval==='1d'?'1d':interval==='4h'?'60m':interval==='1h'?'60m':interval;
+  const range=interval==='1m'?'7d':interval==='1d'?'2y':interval==='1h'||interval==='4h'?'730d':'60d';
+  let data=null,lastError=null;
+  for(const host of ['query1.finance.yahoo.com','query2.finance.yahoo.com']){
+   try{
+    const url='https://'+host+'/v8/finance/chart/'+encodeURIComponent(yf)+'?range='+range+'&interval='+yfInterval+'&includePrePost=true';
+    const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('Yahoo HTTP '+response.status);
+    const json=await response.json(),result=json.chart&&json.chart.result&&json.chart.result[0];
+    if(!result||!result.timestamp||!result.indicators||!result.indicators.quote||!result.indicators.quote[0])throw new Error('Yahoo returned no candles');
+    const q=result.indicators.quote[0],rows=[];
+    result.timestamp.forEach((t,i)=>{const o=q.open[i],hi=q.high[i],lo=q.low[i],c=q.close[i];if([o,hi,lo,c].every(v=>Number.isFinite(Number(v))))rows.push({time:Number(t),open:+o,high:+hi,low:+lo,close:+c,volume:+(q.volume&&q.volume[i]||0)});});
+    if(!rows.length)throw new Error('Yahoo returned empty candles');
+    let finalRows=rows;
+    if(interval==='4h'){
+     const grouped=new Map();for(const b of rows){const bucket=Math.floor(b.time/14400)*14400,old=grouped.get(bucket);if(!old)grouped.set(bucket,{...b,time:bucket});else{old.high=Math.max(old.high,b.high);old.low=Math.min(old.low,b.low);old.close=b.close;old.volume+=b.volume;}}
+     finalRows=[...grouped.values()];
+    }
+    data={rows:finalRows.slice(-500),source:'Yahoo Finance · '+yf,meta:result.meta};break;
+   }catch(e){lastError=e;}
+  }
+  if(data)return data;
+  throw lastError||new Error('Yahoo Finance sources unavailable');
+ }
  const pair=symbol.split(':')[1],kraken=krakenPairs[pair];
  const bybitIntervals={'1m':'1','5m':'5','15m':'15','1h':'60','4h':'240','1d':'D'};
  const bybitInterval=bybitIntervals[interval]||'15';
@@ -537,6 +562,14 @@ async function fetchChartBars(symbol,interval){
   const json=await response.json();if(json.error&&json.error.length)throw new Error(json.error.join(','));
   const key=Object.keys(json.result||{}).find(k=>k!=='last'),data=key?json.result[key]:[];
   if(data&&data.length)return {rows:data.map(r=>({time:Number(r[0]),open:+r[1],high:+r[2],low:+r[3],close:+r[4],volume:+r[6]})),source:'Kraken Spot'};
+ }catch(e){}}
+ const coinbasePairs={'BTCUSDT':'BTC-USD','ETHUSDT':'ETH-USD','LINKUSDT':'LINK-USD','SOLUSDT':'SOL-USD'};
+ if(coinbasePairs[pair]){try{
+  const granularity={'1m':60,'5m':300,'15m':900,'1h':3600,'4h':21600,'1d':86400}[interval]||900;
+  const response=await fetch('https://api.exchange.coinbase.com/products/'+coinbasePairs[pair]+'/candles?granularity='+granularity,{headers:{'Accept':'application/json'},cache:'no-store'});
+  if(!response.ok)throw new Error('Coinbase HTTP '+response.status);
+  const rows=(await response.json()).map(r=>({time:+r[0],low:+r[1],high:+r[2],open:+r[3],close:+r[4],volume:+r[5]})).sort((a,b)=>a.time-b.time);
+  if(rows.length)return {rows,source:'Coinbase Exchange'};
  }catch(e){}}
  throw new Error('No public candle source responded');
 }
@@ -568,6 +601,7 @@ function loadTradivoChart(symbol){
  const token=++chartLoadToken,target=document.getElementById('tradivo_chart');
  if(!target)return;
  if(chartSocket){try{chartSocket.onclose=null;chartSocket.close();}catch(e){}chartSocket=null;}
+ if(chartPollTimer){clearInterval(chartPollTimer);chartPollTimer=null;}
  if(chartResizeObserver){chartResizeObserver.disconnect();chartResizeObserver=null;}
  if(tradivoChart){tradivoChart.remove();tradivoChart=null;}
  chartBars=[];target.innerHTML='';
@@ -585,20 +619,28 @@ function loadTradivoChart(symbol){
  volumeSeries.applyOptions({visible:document.getElementById('toggleVolume').classList.contains('active')});
  const interval=document.getElementById('chartInterval')?.value||'15m';
  const match=symbol.match(/^BINANCE:(BTCUSDT|ETHUSDT|LINKUSDT|SOLUSDT)$/);
- if(!match){setChartSource('No verified public live feed for this instrument');
-  target.innerHTML='<div class="chart-empty"><strong>Live feed not available for this market yet</strong><span>The market is listed in Explore, but a verified public source for live candles has not been connected. No simulated prices are shown.</span></div>';return;}
- const pair=match[1];
  setChartSource('Loading historical candles…');
  fetchChartBars(symbol,interval).then(result=>{
   if(token!==chartLoadToken)return;
   paintChartData(result.rows);tradivoChart.timeScale().fitContent();
-  const last=result.rows[result.rows.length-1];if(last)setChartQuote(symbol,last.close,null,result.source+' · '+interval);
+  const last=result.rows[result.rows.length-1];
+  if(last)setChartQuote(symbol,result.meta&&result.meta.regularMarketPrice||last.close,result.meta&&result.meta.chartPreviousClose?((result.meta.regularMarketPrice||last.close)/result.meta.chartPreviousClose-1)*100:null,result.source+' · '+interval);
   setChartSource(result.source+' · historical loaded');
-  startChartStream(pair,interval,token,result.source==='Binance USDⓈ-M Perpetual'?0:result.source==='Binance Spot'?1:result.source==='Bybit Linear'?2:3);
+  if(match)startChartStream(match[1],interval,token,result.source==='Binance USDⓈ-M Perpetual'?0:result.source==='Binance Spot'?1:result.source==='Bybit Linear'?2:3);
+  else{
+   setChartSource(result.source+' · updates every 20s (may be delayed)');
+   chartPollTimer=setInterval(async()=>{
+    if(token!==chartLoadToken)return;
+    try{const fresh=await fetchChartBars(symbol,interval);if(token!==chartLoadToken)return;
+     const bar=fresh.rows[fresh.rows.length-1];if(bar)updateChartBar(bar);
+     if(fresh.meta&&fresh.meta.regularMarketPrice)setChartQuote(symbol,fresh.meta.regularMarketPrice,fresh.meta.chartPreviousClose?((fresh.meta.regularMarketPrice/fresh.meta.chartPreviousClose)-1)*100:null,fresh.source+' · delayed polling');
+    }catch(e){setChartSource('Yahoo Finance temporarily unavailable · retrying');}
+   },20000);
+  }
  }).catch(()=>{
   if(token!==chartLoadToken)return;
   setChartSource('Public candle sources unavailable');
-  target.innerHTML='<div class="chart-empty"><strong>Could not load market candles</strong><span>Binance Futures, Binance Spot and Kraken did not return data. Check your connection and retry.</span></div>';
+  target.innerHTML='<div class="chart-empty"><strong>Could not load market candles</strong><span>Binance, Bybit, Kraken, Coinbase or Yahoo Finance did not return data. Check your connection and retry.</span></div>';
  });
  if(window.ResizeObserver){chartResizeObserver=new ResizeObserver(()=>{if(tradivoChart&&token===chartLoadToken)tradivoChart.applyOptions({width:Math.max(300,target.clientWidth),height:Math.max(300,target.clientHeight)});});chartResizeObserver.observe(target);}
 }
